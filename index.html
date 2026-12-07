@@ -992,7 +992,7 @@ for(let day=1;day<=24;day++){
  const label=day===1?'Cartita':day===2?'Fotografía':day===3?'Detalles':day===4?'Recuerdo':day===5?'Canción':day===6?'Promesa':day===7?'Quiz':day===8?'SORPRESA':day===9?'Puzzle':day===10?'UNA VISITA':day===11?'FIN DE CICLO':day===12?'AYUDA GATUNA':day===13?'SALVAR LA NAVIDAD':day===14?'Fotografía':day===15?'SORPRESA':day===16?'Recuerdo':day===17?'CANCION':day===18?'Quiz navideño':day===19?'Quiz':day===24?'Feliz Navidad':day===20?'SORPRESA':day===21?'ADIVINA':day===22?'SORPRESA':day===23?'SALIDA':'Por definir';
  door.innerHTML=`<span class="number">${String(day).padStart(2,'0')}</span><span class="symbol" aria-hidden="true">${symbol}</span><span class="tiny">${label}</span>`;
  door.addEventListener('click',()=>{
-  if(day>=9){showPatienceMessage();return}
+  if(day>=8){showPatienceMessage();return}
   lastFocused=door;openDay(day)
  });calendar.appendChild(door);
 }
