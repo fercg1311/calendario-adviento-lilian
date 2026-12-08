@@ -250,7 +250,7 @@ const modalContent=document.getElementById('modalContent');
 const closeButton=document.getElementById('closeModal');
 let lastFocused=null;
 const generic=(day)=>`<div class="day-label">Día ${String(day).padStart(2,'0')}</div><h2>Una sorpresa para ti</h2><div class="generic-placeholder">TEXTO AQUI</div><div class="ornament">✧ ♥ ✧</div>`;
-function show(content){clearTimeout(patienceToastTimer);modalContent.innerHTML=content;backdrop.classList.add('show');closeButton.focus()}
+function show(content){modalContent.innerHTML=content;backdrop.classList.add('show');closeButton.focus()}
 
 function revealDay7(fellForIt){
  const message=fellForIt?'<p class="quiz-joke">JAJAJA, ¡caíste! jssjs 🤭</p>':'<p class="quiz-joke">¡Esa era! Sabía que no te dejarías convencer. 😘</p>';
@@ -412,11 +412,8 @@ function openDay(day){
   }));
  }else{showPatienceMessage()}
 }
-let patienceToastTimer;
 function showPatienceMessage(){
- clearTimeout(patienceToastTimer);
  show(`<div style="padding:12px 4px 8px"><div style="font-size:34px;margin-bottom:12px">❤️</div><h2 style="font-family:Georgia,serif;color:#80545a;font-size:23px">Paciencia, amor, aún no es el día.</h2><div class="ornament">✧ ♥ ✧</div></div>`);
- patienceToastTimer=setTimeout(()=>closeModal(),2400);
 }
 for(let day=1;day<=24;day++){
  const door=document.createElement('button');door.className='door'+(day<=10?' special':'');door.type='button';
