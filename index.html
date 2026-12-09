@@ -32,6 +32,13 @@ footer .heart{color:#e6a5a5;font-size:16px}
 .modal-backdrop{position:fixed;inset:0;z-index:5;display:none;place-items:center;padding:16px;background:rgba(15,8,12,.78);overflow-y:auto}
 .modal-backdrop.show{display:grid}
 .modal{width:min(100%,480px);text-align:center;border:1px solid rgba(223,193,143,.6);border-radius:22px;background:var(--cream);color:var(--wine);padding:30px 24px 25px;box-shadow:0 20px 70px rgba(0,0,0,.4);position:relative;max-height:calc(100vh - 32px);overflow:auto;animation:pop .28s ease}
+/* Día 09: noche romántica junto al mar */
+.modal.day9-modal{background:radial-gradient(ellipse at 12% 4%,rgba(255,226,196,.72),transparent 34%),radial-gradient(ellipse at 92% 18%,rgba(211,177,207,.48),transparent 35%),radial-gradient(ellipse at 50% 100%,rgba(184,151,177,.30),transparent 42%),linear-gradient(155deg,#fff8ef 0%,#f8eaf0 48%,#e9e5f1 100%);border:1px solid rgba(190,145,157,.72);box-shadow:0 22px 70px rgba(36,25,54,.48),inset 0 0 35px rgba(255,255,255,.45)}
+.modal.day9-modal:before{content:"✦   ·      ✧       ·   ✦";display:block;color:#b58a9b;letter-spacing:9px;font:15px Georgia,serif;margin:-12px 0 12px;opacity:.8}
+.modal.day9-modal .day-label{color:#95677d}
+.modal.day9-modal h2{color:#593d58}
+.modal.day9-modal p{color:#705968}
+.modal.day9-modal .ornament{color:#bd829b}
 @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
 .close{position:absolute;top:9px;right:12px;border:0;background:transparent;color:#77515b;font:26px Arial,sans-serif;cursor:pointer;padding:4px 8px}
 .day-label{color:#9b6b55;font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
@@ -263,7 +270,7 @@ const modalContent=document.getElementById('modalContent');
 const closeButton=document.getElementById('closeModal');
 let lastFocused=null;
 const generic=(day)=>`<div class="day-label">Día ${String(day).padStart(2,'0')}</div><h2>Una sorpresa para ti</h2><div class="generic-placeholder">TEXTO AQUI</div><div class="ornament">✧ ♥ ✧</div>`;
-function show(content){modalContent.innerHTML=content;backdrop.classList.add('show');closeButton.focus()}
+function show(content){modalContent.innerHTML=content;document.getElementById('modal').classList.toggle('day9-modal',/Día 09/.test(content));backdrop.classList.add('show');closeButton.focus()}
 
 function revealDay7(fellForIt){
  const message=fellForIt?'<p class="quiz-joke">JAJAJA, ¡caíste! jssjs 🤭</p>':'<p class="quiz-joke">¡Esa era! Sabía que no te dejarías convencer. 😘</p>';
@@ -490,8 +497,8 @@ function openDay(day){
           <button class="primary-btn" id="day9Message">¡Sí, quiero leerlo! 💌</button>`);
          document.getElementById('day9Message').addEventListener('click',()=>{
           show(`<div class="day-label">Día 09 · Un poema para Lilian ❤️</div>
-           <h2>Por si no lo recuerdas…</h2>
-           <p style="max-width:440px;margin:0 auto 16px">Amor, ahora que completaste los rompecabezas te quiero decir que por nada del mundo me olvidaré de ese día tan hermoso. ¿Recuerdas que te dediqué un poema con tus iniciales? Pues aquí va de nuevo, con mucho amor para ti. ❤️</p>
+           <h2>Una noche inolvidable…</h2>
+           <p style="max-width:440px;margin:0 auto 16px">Amor, ahora que completaste los rompecabezas te quiero decir que por nada del mundo me olvidaré de ese momento tan bonito que compartimos sentados viendo al mar. ¿Recuerdas que te dediqué un poema con tus iniciales? Pues aquí va de nuevo, con mucho amor para ti. ❤️</p>
            <div style="max-width:440px;margin:0 auto;padding:22px 18px;border-radius:20px;background:linear-gradient(145deg,#fff4f6,#f9e7ed);border:1px solid #e7bdcb;box-shadow:0 10px 28px #8d53631c;color:#704b5b;font:italic 19px/1.9 Georgia,serif;text-align:left">
             <div style="text-align:center;font:normal 12px/1.4 Arial,sans-serif;letter-spacing:3px;color:#b47791;margin-bottom:14px">PARA LILIAN · CON AMOR</div>
             <div><span style="color:#d05b83;font-weight:bold;font-size:25px">L</span>a noche cae pero ninguna es</div>
