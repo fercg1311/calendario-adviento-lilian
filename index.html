@@ -39,6 +39,14 @@ footer .heart{color:#e6a5a5;font-size:16px}
 .modal.day9-modal h2{color:#593d58}
 .modal.day9-modal p{color:#705968}
 .modal.day9-modal .ornament{color:#bd829b}
+/* Día 10: viaje espacial delicado — nebulosa lavanda, rosa y cielo perlado */
+.modal.day10-modal{background:radial-gradient(ellipse at 8% 5%,rgba(255,190,220,.58),transparent 35%),radial-gradient(ellipse at 92% 14%,rgba(190,174,245,.58),transparent 38%),radial-gradient(ellipse at 50% 100%,rgba(151,211,230,.48),transparent 44%),linear-gradient(150deg,#f7eafa 0%,#e9e4fb 48%,#dff1f5 100%);border:1px solid rgba(190,163,220,.72);box-shadow:0 22px 70px rgba(95,73,130,.24),inset 0 0 38px rgba(255,255,255,.68)}
+.modal.day10-modal:before{content:"✦   ·      ✧       ·   ✦";display:block;color:#9b78c5;letter-spacing:9px;font:15px Georgia,serif;margin:-12px 0 12px;opacity:.95;text-shadow:0 0 12px rgba(205,160,230,.65)}
+.modal.day10-modal .day-label{color:#876ba9}
+.modal.day10-modal h2{color:#59466f}
+.modal.day10-modal p{color:#665775}
+.modal.day10-modal .ornament{color:#a27bc4}
+.modal.day10-modal .close{color:#725987}
 @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
 .close{position:absolute;top:9px;right:12px;border:0;background:transparent;color:#77515b;font:26px Arial,sans-serif;cursor:pointer;padding:4px 8px}
 .day-label{color:#9b6b55;font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
@@ -270,7 +278,7 @@ const modalContent=document.getElementById('modalContent');
 const closeButton=document.getElementById('closeModal');
 let lastFocused=null;
 const generic=(day)=>`<div class="day-label">Día ${String(day).padStart(2,'0')}</div><h2>Una sorpresa para ti</h2><div class="generic-placeholder">TEXTO AQUI</div><div class="ornament">✧ ♥ ✧</div>`;
-function show(content){modalContent.innerHTML=content;document.getElementById('modal').classList.toggle('day9-modal',/Día 09/.test(content));backdrop.classList.add('show');closeButton.focus()}
+function show(content){modalContent.innerHTML=content;const modalEl=document.getElementById('modal');modalEl.classList.toggle('day9-modal',/Día 09/.test(content));modalEl.classList.toggle('day10-modal',/Día 10/.test(content));backdrop.classList.add('show');closeButton.focus()}
 
 function revealDay7(fellForIt){
  const message=fellForIt?'<p class="quiz-joke">JAJAJA, ¡caíste! jssjs 🤭</p>':'<p class="quiz-joke">¡Esa era! Sabía que no te dejarías convencer. 😘</p>';
@@ -626,20 +634,82 @@ function openDay(day){
     <div style="font-size:22px;letter-spacing:8px;color:${theme.accent}">✧ ♥ ✧</div>
    </div>`);
   });
+ }else if(day===10){
+  const scene=(dialog,options,extra='')=>show(`<div class="day-label">Día 10 · Una visita inesperada 👽</div><div class="day10-scene"><div class="day10-stars">✦ · ˚ ✧ · ✦</div><div class="day10-ufo">🛸</div><div class="day10-beam"></div>${extra}<div class="day10-dialog day10-note">${dialog}</div><div class="day10-options">${options}</div></div>`);
+  const firstOptions=`<button class="day10-option" id="day10Yes">¡Sí, vámonos! 🚀</button><button class="day10-option" id="day10No">¿Tendrás cupo para uno más y espacio para mascotas? 🐾</button>`;
+  scene("¡Saludos, terrícola! 👽 Nuestro platillo ha descendido para ofrecerte un viaje. ¿Deseas acompañarnos?",firstOptions);
+  document.getElementById('day10Yes').addEventListener('click',()=>{
+   scene("¡Excelente! 🚀 ¿Deseas que alguien más te acompañe en esta aventura?",`<button class="day10-option" id="day10Plus">Sí, necesito cupo para uno más y espacio para mis mascotas 🐱🦦</button>`);
+   document.getElementById('day10Plus').addEventListener('click',()=>day10Welcome());
+  });
+  document.getElementById('day10No').addEventListener('click',()=>day10Welcome());
+  function day10Welcome(){
+   scene("¡Por supuesto! De hecho, él ya te espera adentro con tus gatitos y Neurito. 🐱🦦💗",`<button class="day10-option" id="day10Accept">Acepto 💗</button>`);
+   document.getElementById('day10Accept').addEventListener('click',()=>day10Takeoff());
+  }
+  const bonnieDrawing=`<div class="day10-bonnie-wrap"><svg class="day10-bonnie" viewBox="0 0 220 170" role="img" aria-label="Bonnie, una pequeña Shih Tzu blanca con orejitas caídas color caramelo y una manchita alrededor de un ojo"><ellipse cx="110" cy="151" rx="63" ry="7" fill="#17152d" opacity=".24"/>
+  <!-- cuerpito compacto y patitas -->
+  <path d="M61 112 Q58 133 69 145 Q79 151 94 145 L103 137 L117 137 L128 145 Q146 151 155 141 Q162 128 154 109 Q143 94 110 96 Q76 95 61 112Z" fill="#fffaf1" stroke="#c9b8aa" stroke-width="2"/>
+  <path d="M77 133 Q74 145 89 147 Q101 147 103 137 M117 137 Q121 147 136 147 Q149 145 143 132" fill="none" stroke="#e5d8ca" stroke-width="2" stroke-linecap="round"/>
+  <!-- orejas largas y caídas -->
+  <path d="M72 55 Q43 44 34 72 Q25 102 48 122 Q61 130 75 108 Q83 86 82 65Z" fill="#bd8048" stroke="#a66d3d" stroke-width="2"/>
+  <path d="M148 55 Q177 44 186 72 Q195 102 172 122 Q159 130 145 108 Q137 86 138 65Z" fill="#bd8048" stroke="#a66d3d" stroke-width="2"/>
+  <path d="M48 78 Q43 101 60 113" fill="none" stroke="#dba46e" stroke-width="3" opacity=".7" stroke-linecap="round"/>
+  <path d="M172 78 Q177 101 160 113" fill="none" stroke="#dba46e" stroke-width="3" opacity=".7" stroke-linecap="round"/>
+  <!-- cabeza redonda, pelo largo de Shih Tzu -->
+  <path d="M62 77 Q58 43 83 31 Q108 17 137 30 Q164 43 158 79 Q157 116 130 125 Q110 133 90 124 Q64 112 62 77Z" fill="#fffaf1" stroke="#c9b8aa" stroke-width="2"/>
+  <path d="M74 54 Q81 28 108 29 Q132 25 148 49 Q137 48 128 57 Q113 50 99 60 Q85 55 74 65Z" fill="#fffdf7"/>
+  <!-- mancha caramelo alrededor de un ojo, como en la referencia -->
+  <path d="M70 66 Q76 48 95 52 Q108 58 105 78 Q102 94 87 98 Q69 93 66 80Z" fill="#c98a53" opacity=".96"/>
+  <path d="M119 61 Q132 51 145 64 Q151 76 142 91 Q130 98 119 87Z" fill="#f0e6d8"/>
+  <!-- ojos grandes y brillantes -->
+  <ellipse cx="88" cy="77" rx="8" ry="10" fill="#342a27"/><ellipse cx="132" cy="77" rx="8" ry="10" fill="#342a27"/>
+  <circle cx="90" cy="73" r="3" fill="#fff"/><circle cx="134" cy="73" r="3" fill="#fff"/>
+  <!-- hocico corto y nariz pequeña -->
+  <ellipse cx="110" cy="96" rx="19" ry="13" fill="#fffdf8"/>
+  <path d="M103 92 Q110 86 117 92 Q117 98 110 99 Q103 98 103 92Z" fill="#30272a"/>
+  <path d="M110 99 Q106 107 99 104 M110 99 Q114 107 121 104" fill="none" stroke="#8d5b58" stroke-width="2" stroke-linecap="round"/>
+  <!-- flequillo recogido y collar rosa -->
+  <path d="M91 29 Q103 9 124 22 Q135 29 127 39 Q111 35 98 42Z" fill="#fffaf1" stroke="#c9b8aa" stroke-width="1.5"/>
+  <path d="M89 118 Q110 127 132 117 L136 127 Q111 140 85 127Z" fill="#e995aa" stroke="#cf7d94" stroke-width="2"/>
+  <circle cx="111" cy="132" r="3" fill="#f5d58d"/>
+  </svg><div class="day10-bonnie-name">Bonnie 🐾</div></div>`;
+  function day10Takeoff(){
+   show(`<div class="day-label">Día 10 · ¡Todos a bordo! 💫</div><h2>¡Que comience la aventura!</h2><div class="day10-scene"><div class="day10-stars">✦ · ˚ ✧ · ✦</div><div class="day10-takeoff">🛸</div><div class="day10-final">El platillo despega con todos a bordo. Tú, él, tus gatitos y Neurito. ¡Rumbo a una aventura juntos! ❤️</div></div>`);
+   setTimeout(day10BonnieLeftBehind,1900);
+  }
+  function day10BonnieLeftBehind(){
+   const options=`<button class="day10-option" id="day10ReturnYes">¡Sí! ¡Regresemos por Bonnie! 🥺</button><button class="day10-option" id="day10ReturnNo">No, sigamos con la aventura…</button>`;
+   scene("Un momento… ¿nos olvidamos de alguien? 🥺 Mira quién se quedó viendo cómo nos vamos…",options,bonnieDrawing);
+   document.getElementById('day10ReturnYes').addEventListener('click',day10ReturnShip);
+   document.getElementById('day10ReturnNo').addEventListener('click',()=>{
+    scene("Bonnie nos mira con sus ojitos tristes 🥺",`<button class="day10-option" id="day10ComeBack">¡Perdón, Bonnie! Obvio volvemos por ti. ❤️</button>`,bonnieDrawing);
+    document.getElementById('day10ComeBack').addEventListener('click',day10ReturnShip);
+   });
+  }
+  function day10ReturnShip(){
+   show(`<div class="day-label">Día 10 · ¡Regresamos por Bonnie! 💗</div><h2>¡Espera, Bonnie!</h2><div class="day10-scene"><div class="day10-stars">✦ · ˚ ✧ · ✦</div><div class="day10-return-ufo">🛸</div><div class="day10-pickup-bonnie">${bonnieDrawing}</div></div>`);
+   setTimeout(()=>{
+    const sceneEl=document.querySelector('.day10-scene');
+    const heading=modalContent.querySelector('h2');
+    if(heading) heading.remove();
+    if(sceneEl) sceneEl.innerHTML=`<div class="day10-stars">✦ · ˚ ✧ · ✦</div>${bonnieDrawing}<div class="day10-final" style="margin:8px auto 4px;max-width:390px">Ahora sí: tú, él, tus gatitos, Neurito y Bonnie. ¡Todos juntos rumbo a una nueva aventura! ❤️</div><div class="ornament">✧ ♥ ✧</div>`;
+   },3500);
+  }
  }else{showPatienceMessage();}
 }
 function showPatienceMessage(){
  show(`<div style="padding:12px 4px 8px"><div style="font-size:34px;margin-bottom:12px">❤️</div><h2 style="font-family:Georgia,serif;color:#80545a;font-size:23px">Paciencia, amor, aún no es el día.</h2><div class="ornament">✧ ♥ ✧</div></div>`);
 }
 for(let day=1;day<=24;day++){
- const door=document.createElement('button');door.className='door'+(day<=9?' special':'');door.type='button';
+ const door=document.createElement('button');door.className='door'+(day<=10?' special':'');door.type='button';
  door.setAttribute('aria-label',`Abrir día ${day}`);
  const symbol=day===1?'💌':day===2?'🖼️':day===3?'🥰':day===4?'🏛️':day===5?'☕':day===6?'❤️':day===7?'🥤':day===8?'🍀':day===9?'🧩':day===10?'🛸':day===11?'📚':day===12?'🐱':day===13?'🎄':day===14?'📸':day===15?'🌠':day===16?'🍕':day===17?'😘':day===18?'❄️':day===19?'💜':day===20?'🧖🏻‍♂️':day===21?'💄':day===22?'💅':day===23?'🎅':day===24?'🎁':'✧';
  const label=day===1?'Cartita':day===2?'Fotografía':day===3?'Detalles':day===4?'Recuerdo':day===5?'Canción':day===6?'Promesa':day===7?'Quiz':day===8?'SORPRESA':day===9?'Puzzle':day===10?'UNA VISITA':day===11?'FIN DE CICLO':day===12?'AYUDA GATUNA':day===13?'SALVAR LA NAVIDAD':day===14?'Fotografía':day===15?'SORPRESA':day===16?'Recuerdo':day===17?'CANCION':day===18?'Quiz navideño':day===19?'Quiz':day===24?'Feliz Navidad':day===20?'SORPRESA':day===21?'ADIVINA':day===22?'SORPRESA':day===23?'SALIDA':'Por definir';
  door.innerHTML=`<span class="number">${String(day).padStart(2,'0')}</span><span class="symbol" aria-hidden="true">${symbol}</span><span class="tiny">${label}</span>`;
  door.addEventListener('click',()=>{
   
-  lastFocused=door;if(day>=10){showPatienceMessage();return;}openDay(day)
+  lastFocused=door;if(day>=11){showPatienceMessage();return;}openDay(day)
  });calendar.appendChild(door);
 }
 function closeModal(){backdrop.classList.remove('show');if(lastFocused)lastFocused.focus()}
