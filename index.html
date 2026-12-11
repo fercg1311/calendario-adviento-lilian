@@ -696,20 +696,74 @@ function openDay(day){
     if(sceneEl) sceneEl.innerHTML=`<div class="day10-stars">✦ · ˚ ✧ · ✦</div>${bonnieDrawing}<div class="day10-final" style="margin:8px auto 4px;max-width:390px">Ahora sí: tú, él, tus gatitos, Neurito y Bonnie. ¡Todos juntos rumbo a una nueva aventura! ❤️</div><div class="ornament">✧ ♥ ✧</div>`;
    },3500);
   }
+ }else if(day===11){
+  show(`<div class="day11-theme"><div class="day-theme-kicker">🎓 💗 ✨</div><div class="day-label">Día 11 · Nuestro capítulo universitario ♡</div>
+   <h2 style="font-family:Georgia,serif;color:#79566f">Un ciclo lleno de recuerdos</h2>
+   <p>Si tuvieras que elegir los recuerdos de nuestro primer ciclo juntos como novios, ¿cuáles guardarías para siempre?</p>
+   <p style="font-size:13px;color:#8a6a60;margin-bottom:14px"></p>
+   <div style="display:grid;gap:10px;text-align:left;margin:18px 0">
+    <label style="display:flex;align-items:center;gap:10px;padding:13px;border:1px solid #d9bd9b;border-radius:12px;background:#fffaf4;cursor:pointer">
+     <input type="checkbox" class="day11-choice" value="Nuestros momentos juntos ❤️" style="width:18px;height:18px;accent-color:#9a6b55">
+     <span>Nuestros momentos juntos ❤️</span>
+    </label>
+    <label style="display:flex;align-items:center;gap:10px;padding:13px;border:1px solid #d9bd9b;border-radius:12px;background:#fffaf4;cursor:pointer">
+     <input type="checkbox" class="day11-choice" value="Las conversaciones y risas 😂" style="width:18px;height:18px;accent-color:#9a6b55">
+     <span>Las conversaciones y risas 😂</span>
+    </label>
+    <label style="display:flex;align-items:center;gap:10px;padding:13px;border:1px solid #d9bd9b;border-radius:12px;background:#fffaf4;cursor:pointer">
+     <input type="checkbox" class="day11-choice" value="Las salidas después de clases 🥰" style="width:18px;height:18px;accent-color:#9a6b55">
+     <span>Las salidas después de clases 🥰</span>
+    </label>
+    <label style="display:flex;align-items:center;gap:10px;padding:13px;border:1px solid #d9bd9b;border-radius:12px;background:#fffaf4;cursor:pointer">
+     <input type="checkbox" class="day11-choice" value="Cuando salimos en directo en TikTok 😳" style="width:18px;height:18px;accent-color:#9a6b55">
+     <span>Cuando salimos en directo en TikTok 😳</span>
+    </label>
+   </div>
+   <button class="primary-btn" id="sendDay11" type="button">ENVIAR MIS RECUERDOS ♡</button>
+   <p id="day11Error" style="display:none;font-size:13px;color:#9a5555;margin-top:10px">Elige al menos un recuerdo, amorcito. ❤️</p></div>`);
+  let fourthReminderShown=false;
+  document.getElementById('sendDay11').addEventListener('click',()=>{
+   const selected=[...document.querySelectorAll('.day11-choice:checked')].map(el=>el.value);
+   const firstThree=[...document.querySelectorAll('.day11-choice')].slice(0,3);
+   const missingFirstThree=firstThree.some(el=>!el.checked);
+   if(missingFirstThree){
+    const error=document.getElementById('day11Error');
+    error.textContent='¡Vamos, amor! 😂 Te faltan recuerdos por marcar… no vaya a ser que se te olvide alguno de nuestros recuerdos. ❤️';
+    error.style.display='block';
+    return;
+   }
+   const fourthSelected=document.querySelectorAll('.day11-choice')[3].checked;
+   if(!fourthSelected && !fourthReminderShown){
+    const error=document.getElementById('day11Error');
+    error.textContent='Huy, amor, pero ese también fue uno de los momentos más graciosos que pasamos 🤭 toda la gente del live pide que lo marques 😂';
+    error.style.display='block';
+    fourthReminderShown=true;
+    return;
+   }
+   show(`<div class="day11-theme"><div class="day-theme-kicker">🎓 💌 🎓</div><div class="day-label">Día 11 · Para nosotros ♡</div>
+    <div style="font-size:42px;margin:8px 0">💌</div>
+    <h2 style="font-family:Georgia,serif;color:#79566f">Gracias por compartir este ciclo conmigo</h2>
+    <p>Y así terminamos un ciclo juntos, mi amor. Es curioso cómo hace medio año tan solo te llamaba por tu nombre, pero ahora tienes un montón más de nombres para mí: eres mi amor, mi corazón, mi princesa, mi vida, mi todo... y mucho más. Gracias por haber compartido este ciclo conmigo, amorcito. Mi corazón te estará en deuda por siempre. Gracias por cada recuerdo que este ciclo nos dejó. Te amo, mi vida. ❤️</p>
+    <div style="margin:18px auto;padding:15px;border:1px solid #d9bd9b;border-radius:14px;background:#fffaf4;text-align:left">
+     <div style="font:italic 14px Georgia,serif;color:#8a6a60;margin-bottom:8px">Los recuerdos que elegiste</div>
+     ${selected.map(item=>`<p style="margin:7px 0">${item}</p>`).join('')}
+    </div>
+    <div class="ornament">✧ ♥ ✧</div></div>`);
+  });
  }else{showPatienceMessage();}
 }
 function showPatienceMessage(){
  show(`<div style="padding:12px 4px 8px"><div style="font-size:34px;margin-bottom:12px">❤️</div><h2 style="font-family:Georgia,serif;color:#80545a;font-size:23px">Paciencia, amor, aún no es el día.</h2><div class="ornament">✧ ♥ ✧</div></div>`);
 }
 for(let day=1;day<=24;day++){
- const door=document.createElement('button');door.className='door'+(day<=10?' special':'');door.type='button';
+ const door=document.createElement('button');door.className='door'+(day<=11?' special':'');door.type='button';
  door.setAttribute('aria-label',`Abrir día ${day}`);
  const symbol=day===1?'💌':day===2?'🖼️':day===3?'🥰':day===4?'🏛️':day===5?'☕':day===6?'❤️':day===7?'🥤':day===8?'🍀':day===9?'🧩':day===10?'🛸':day===11?'📚':day===12?'🐱':day===13?'🎄':day===14?'📸':day===15?'🌠':day===16?'🍕':day===17?'😘':day===18?'❄️':day===19?'💜':day===20?'🧖🏻‍♂️':day===21?'💄':day===22?'💅':day===23?'🎅':day===24?'🎁':'✧';
  const label=day===1?'Cartita':day===2?'Fotografía':day===3?'Detalles':day===4?'Recuerdo':day===5?'Canción':day===6?'Promesa':day===7?'Quiz':day===8?'SORPRESA':day===9?'Puzzle':day===10?'UNA VISITA':day===11?'FIN DE CICLO':day===12?'AYUDA GATUNA':day===13?'SALVAR LA NAVIDAD':day===14?'Fotografía':day===15?'SORPRESA':day===16?'Recuerdo':day===17?'CANCION':day===18?'Quiz navideño':day===19?'Quiz':day===24?'Feliz Navidad':day===20?'SORPRESA':day===21?'ADIVINA':day===22?'SORPRESA':day===23?'SALIDA':'Por definir';
  door.innerHTML=`<span class="number">${String(day).padStart(2,'0')}</span><span class="symbol" aria-hidden="true">${symbol}</span><span class="tiny">${label}</span>`;
  door.addEventListener('click',()=>{
   
-  lastFocused=door;if(day>=11){showPatienceMessage();return;}openDay(day)
+  lastFocused=door;if(day>=12){showPatienceMessage();return;}openDay(day)
  });calendar.appendChild(door);
 }
 function closeModal(){backdrop.classList.remove('show');if(lastFocused)lastFocused.focus()}
