@@ -880,7 +880,7 @@ for(let day=1;day<=24;day++){
  door.innerHTML=`<span class="number">${String(day).padStart(2,'0')}</span><span class="symbol" aria-hidden="true">${symbol}</span><span class="tiny">${label}</span>`;
  door.addEventListener('click',()=>{
   
-  lastFocused=door;if(day>=12){showPatienceMessage();return;}openDay(day)
+  lastFocused=door;if(day>12){showPatienceMessage();return;}openDay(day)
  });calendar.appendChild(door);
 }
 function closeModal(){backdrop.classList.remove('show');if(lastFocused)lastFocused.focus()}
