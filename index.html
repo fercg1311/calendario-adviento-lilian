@@ -750,13 +750,130 @@ function openDay(day){
     </div>
     <div class="ornament">✧ ♥ ✧</div></div>`);
   });
+ }else if(day===12){
+  let kittyHappiness=0;
+  const kittyUsed=new Set();
+  const kittyFoods=[
+   {id:'croquetas',emoji:'🥣',name:'Croquetas',message:'¡Croquetitas crujientes! Su pancita empieza a estar contenta. 🥣'},
+   {id:'atun',emoji:'🐟',name:'Atuncito',message:'¡MIAAAU! ¡Atuncito! Su favorito. 🐟'},
+   {id:'pollo',emoji:'🍗',name:'Pollito',message:'¡Ñam ñam! Ese pollito estuvo delicioso. 🍗'},
+   {id:'cocacola',emoji:'🥤',name:'Coca-Cola',message:'¡Una Coca-Cola! 🥤 ¡Qué gustito tan especial!'}
+  ];
+  const renderKitty=(message='¡Pobrecito! Tiene hambre. Elige algo rico para ayudarlo a ponerse feliz. 🥺')=>{
+   const happy=kittyHappiness>=4;
+   show(`<div style="position:relative;overflow:hidden;border-radius:22px;padding:22px 17px;background:linear-gradient(180deg,#dff2ff 0%,#f8eaff 62%,#fbe8dc 100%);color:#59415e;text-align:center;box-shadow:0 12px 30px #6b52752b">
+    <div style="font-size:12px;letter-spacing:3px;color:#8b6a9b;font-weight:800">DÍA 12 · MISIÓN GATUNA 🐾</div>
+    <div style="font-size:12px;color:#8a7794;margin-top:8px">Una misión muy importante te espera...</div>
+    <h2 style="font: bold 25px Georgia,serif;color:#684d79;margin:7px 0">¡Ayuda al gatito a ponerse feliz!</h2>
+    <div style="position:relative;margin:15px auto 12px;max-width:310px;padding:18px 10px 10px;border-radius:20px;background:#ffffffa8;border:1px solid #fff;box-shadow:inset 0 0 18px #fff">
+     <div style="font-size:92px;line-height:1.2;filter:drop-shadow(0 5px 3px #8c6b7730)">${happy?'😻':kittyHappiness>=2?'😺':'😿'}</div>
+     <div style="font:italic 14px Georgia,serif;color:#856b8b">${happy?'¡Mira esa carita! Está feliz y ronroneando.':kittyHappiness>=2?'¡Está empezando a sentirse mejor!':'Miau... tengo un poquito de hambre. 🥺'}</div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:#80678d;font-weight:800;margin:15px 2px 7px"><span>NIVEL DE FELICIDAD</span><span>${kittyHappiness}/4 💗</span></div>
+    <div style="display:flex;gap:6px;justify-content:center;margin:0 0 13px">${[0,1,2,3].map(i=>`<span style="font-size:25px;opacity:${i<kittyHappiness?1:.25}">${i<kittyHappiness?'💗':'♡'}</span>`).join('')}</div>
+    <p style="font-size:14px;line-height:1.5;margin:12px 4px">${message}</p>
+    ${happy?`<div style="font-size:40px;margin:12px 0">💖🐾💖</div><button type="button" id="kittyPrize" style="border:0;border-radius:30px;padding:14px 22px;background:linear-gradient(90deg,#9a6db1,#d18fb9);color:white;font-weight:800;letter-spacing:1px;cursor:pointer">DESCUBRIR MI PREMIO 🎁</button>`:
+    `<div style="font-size:12px;letter-spacing:2px;color:#94759d;font-weight:800;margin:12px 0 9px">ELIGE ALGO RICO PARA ÉL</div>
+     <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
+      ${kittyFoods.map(food=>`<button type="button" data-kitty-food="${food.id}" ${kittyUsed.has(food.id)?'disabled':''} style="border:1px solid ${kittyUsed.has(food.id)?'#c9c3ca':'#dfc4e6'};border-radius:14px;padding:12px 4px;background:${kittyUsed.has(food.id)?'#eeeaf0':'#fff'};color:#654a70;font-weight:700;cursor:${kittyUsed.has(food.id)?'not-allowed':'pointer'};opacity:${kittyUsed.has(food.id)?'.48':'1'}"><span style="display:block;font-size:27px">${food.emoji}</span><span style="font-size:12px">${food.name}</span>${kittyUsed.has(food.id)?'<span style="display:block;font-size:10px;margin-top:3px">Ya elegido ✓</span>':''}</button>`).join('')}
+     </div>`}
+    <div style="font-size:11px;letter-spacing:2px;color:#9b80a3;margin-top:17px">MIAU MIAU · PURR PURR ♡</div>
+   </div>`);
+   document.querySelectorAll('[data-kitty-food]').forEach(btn=>btn.addEventListener('click',()=>{
+    const food=kittyFoods.find(item=>item.id===btn.dataset.kittyFood);
+    if(!food||kittyUsed.has(food.id)||kittyHappiness>=4)return;
+    kittyUsed.add(food.id);
+    kittyHappiness=Math.min(4,kittyHappiness+1);
+    renderKitty(food.message+(kittyHappiness===4?' ¡Lo lograste! ¡Está completamente feliz! 💗':' ¡Un corazoncito más! Sigue cuidándolo. 🐾'));
+   }));
+   const prize=document.getElementById('kittyPrize');
+   if(prize)prize.addEventListener('click',()=>{
+    show(`<div style="position:relative;overflow:hidden;border-radius:22px;padding:24px 18px;background:linear-gradient(160deg,#fce9f2,#f0e4ff 58%,#e3f4ff);color:#62496e;text-align:center;box-shadow:0 12px 30px #6b52752b">
+     <div style="font-size:12px;letter-spacing:3px;color:#9a6eaa;font-weight:800">DÍA 12 · MISIÓN CUMPLIDA</div>
+     <div style="font-size:75px;margin:14px 0 5px">😻</div>
+     <h2 style="font: bold 27px Georgia,serif;color:#76518b;margin:5px 0">¡La mejor mamá gatuna!</h2>
+     <p style="font:italic 17px/1.6 Georgia,serif">El gatito está feliz, con la pancita llena y el corazón contento. ¡Lo cuidaste con muchísimo amor! 🐾</p>
+     <div style="margin:20px auto;padding:18px;border:2px dashed #c99acb;border-radius:18px;background:#ffffffb8">
+      <div style="font-size:13px;letter-spacing:2px;color:#9b70a4;font-weight:800">TU PREMIO ES...</div>
+      <div style="font-size:46px;margin:10px 0">🏆🐱💗</div>
+      <h3 style="font: bold 21px Georgia,serif;color:#76518b;margin:4px 0">EL DIPLOMA A LA MEJOR MAMÁ GATUNA</h3>
+      <p style="margin:8px 0 0">Por tu ternura, paciencia y dedicación. ¡Este michi no pudo tener una mamá mejor! 🤭❤️</p>
+     </div>
+     <div style="font-size:13px;color:#9a7b9f">Firmado: un gatito muy consentido ♡</div>
+     <div class="ornament">🐾 ✧ 🐾</div>
+    </div>`);
+   });
+  };
+  renderKitty();
+ }else if(day===18){
+  const christmasQuestions=[
+   {q:"¿En qué fecha se celebra la Navidad tradicionalmente?",opts:["24 de diciembre","25 de diciembre","31 de diciembre"],a:1,why:"La Navidad se celebra tradicionalmente el 25 de diciembre. 🎄"},
+   {q:"¿Cómo se llama el reno más famoso de nariz roja?",opts:["Rodolfo","Cometa","Trueno"],a:0,why:"¡Es Rodolfo, el reno de la nariz roja que guía el trineo! 🦌"},
+   {q:"¿Qué se coloca tradicionalmente en la punta del árbol de Navidad?",opts:["Una campana","Una estrella","Una corona"],a:1,why:"La estrella en la punta del árbol representa la estrella de Belén. ⭐"},
+   {q:"¿Qué personaje reparte regalos durante la noche de Navidad?",opts:["El Conejo de Pascua","Papá Noel","El Hada de los Dientes"],a:1,why:"¡Papá Noel! También conocido como Santa Claus. 🎅"}
+  ];
+  let christmasIndex=0,christmasScore=0;
+  const renderChristmasQuestion=()=>{
+   const q=christmasQuestions[christmasIndex];
+   const progress=(christmasIndex/christmasQuestions.length)*100;
+   show(`<div style="position:relative;overflow:hidden;border-radius:22px;padding:22px 17px;background:linear-gradient(160deg,#123d35,#1d5948 55%,#8a2635);color:#fff;text-align:center;box-shadow:0 12px 30px #263d3035">
+    <div style="font-size:12px;letter-spacing:3px;color:#f7dfb1;font-weight:800">CHRISTMAS SPECIAL · DÍA 18</div>
+    <div style="font-size:42px;margin:7px 0">🎄✨🎁</div>
+    <h2 style="font: bold 25px Georgia,serif;color:#fff;margin:4px 0 7px">¡Desafío navideño!</h2>
+    <p style="font-size:13px;color:#f8e9d4;margin:0 0 17px">Demuestra cuánto sabes de la época más bonita del año. ¡Solo avanzas si aciertas! ❤️</p>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:#f7dfb1;margin-bottom:7px"><span>RETO ${christmasIndex+1} / ${christmasQuestions.length}</span><span>🎁 ${christmasScore} aciertos</span></div>
+    <div style="height:8px;background:#ffffff35;border-radius:20px;overflow:hidden;margin-bottom:20px"><div style="height:100%;width:${progress}%;background:linear-gradient(90deg,#f0c879,#fff1c9);border-radius:20px;transition:width .3s"></div></div>
+    <div style="padding:20px 15px;border-radius:17px;background:#fffaf1;color:#493a2d;box-shadow:0 5px 18px #10251d55">
+     <div style="font-size:12px;letter-spacing:2px;color:#a04443;font-weight:800;margin-bottom:9px">❄️ PREGUNTA ${christmasIndex+1}</div>
+     <h3 style="font: bold 21px Georgia,serif;line-height:1.35;margin:0">${q.q}</h3>
+     <div style="display:grid;gap:10px;margin-top:19px">
+      ${q.opts.map((option,i)=>'<button type="button" data-xmas-choice="'+i+'" style="border:2px solid #e7d6b8;background:linear-gradient(100deg,#fff,#f8f0df);border-radius:13px;padding:13px 12px;color:#493a2d;font-size:16px;font-weight:700;text-align:left;cursor:pointer;transition:all .2s"><span style="display:inline-flex;width:27px;height:27px;align-items:center;justify-content:center;border-radius:50%;background:#9b3541;color:white;margin-right:9px;font-size:13px">'+String.fromCharCode(65+i)+'</span>'+option+'</button>').join('')}
+     </div>
+     <div id="xmasFeedback" aria-live="polite" style="min-height:28px;margin-top:13px;font-size:14px;font-weight:700;color:#8a3540"></div>
+     <button id="xmasNext" type="button" style="display:none;width:100%;margin-top:8px;border:0;border-radius:30px;padding:14px;background:linear-gradient(90deg,#9b3541,#bd7650);color:white;font-weight:800;letter-spacing:1px;cursor:pointer">${christmasIndex===christmasQuestions.length-1?'DESCUBRIR MI SORPRESA 🎁':'SIGUIENTE RETO →'}</button>
+    </div>
+    <div style="font-size:11px;letter-spacing:2px;color:#f7dfb1;margin-top:17px">MERRY CHRISTMAS · FELIZ NAVIDAD ♡</div>
+   </div>`);
+   document.querySelectorAll('[data-xmas-choice]').forEach(btn=>btn.addEventListener('click',()=>{
+    const selected=Number(btn.dataset.xmasChoice);
+    const feedback=document.getElementById('xmasFeedback');
+    if(selected===q.a){
+     christmasScore++;
+     document.querySelectorAll('[data-xmas-choice]').forEach(b=>{b.disabled=true;b.style.opacity='.55';b.style.cursor='default';});
+     btn.style.opacity='1';btn.style.borderColor='#5b9b68';btn.style.background='#eff9e9';
+     feedback.style.color='#39764e';feedback.textContent='🎉 ¡CORRECTO! '+q.why;
+     document.getElementById('xmasNext').style.display='block';
+    }else{
+     feedback.style.color='#a04443';feedback.textContent='¡Uy, casi! 🤭 Vuelve a intentarlo, que la Navidad te acompaña. 🎄';
+     btn.style.borderColor='#d77b78';btn.style.background='#fff0ed';btn.disabled=true;
+    }
+   }));
+   document.getElementById('xmasNext').addEventListener('click',()=>{
+    if(christmasIndex<christmasQuestions.length-1){christmasIndex++;renderChristmasQuestion();}
+    else{
+     show(`<div style="position:relative;overflow:hidden;border-radius:22px;padding:24px 18px;background:linear-gradient(160deg,#123d35,#1d5948 55%,#8a2635);color:#fff;text-align:center;box-shadow:0 12px 30px #263d3035">
+      <div style="font-size:12px;letter-spacing:3px;color:#f7dfb1;font-weight:800">CHRISTMAS SPECIAL · MISIÓN CUMPLIDA</div>
+      <div style="font-size:58px;margin:12px 0">🎅🎄🎁</div>
+      <h2 style="font: bold 27px Georgia,serif;color:#fff;margin:5px 0">¡Eres una experta navideña!</h2>
+      <p style="color:#f8e9d4">Has completado los cuatro retos de Navidad.</p>
+      <div style="margin:20px auto;padding:18px;border:2px dashed #e6c78c;border-radius:18px;background:#ffffff16">
+       <div style="font-size:42px">🏅✨</div><h3 style="font: bold 21px Georgia,serif;color:#f7dfb1;margin:5px 0">ESPÍRITU NAVIDEÑO CERTIFICADO</h3>
+       <p style="color:#fff5e6">Resultado: <strong>${christmasScore} de 4 respuestas correctas</strong>.</p>
+       <p style="color:#fff5e6">¡Que nunca te falten la magia, las risas y los abrazos de Navidad! ❤️</p>
+      </div>
+      <div style="font-size:13px;color:#f7dfb1;letter-spacing:2px">MERRY CHRISTMAS ♡</div>
+     </div>`);
+    }
+   });
+  };
+  renderChristmasQuestion();
  }else{showPatienceMessage();}
 }
 function showPatienceMessage(){
  show(`<div style="padding:12px 4px 8px"><div style="font-size:34px;margin-bottom:12px">❤️</div><h2 style="font-family:Georgia,serif;color:#80545a;font-size:23px">Paciencia, amor, aún no es el día.</h2><div class="ornament">✧ ♥ ✧</div></div>`);
 }
 for(let day=1;day<=24;day++){
- const door=document.createElement('button');door.className='door'+(day<=11?' special':'');door.type='button';
+ const door=document.createElement('button');door.className='door'+(day<=12?' special':'');door.type='button';
  door.setAttribute('aria-label',`Abrir día ${day}`);
  const symbol=day===1?'💌':day===2?'🖼️':day===3?'🥰':day===4?'🏛️':day===5?'☕':day===6?'❤️':day===7?'🥤':day===8?'🍀':day===9?'🧩':day===10?'🛸':day===11?'📚':day===12?'🐱':day===13?'🎄':day===14?'📸':day===15?'🌠':day===16?'🍕':day===17?'😘':day===18?'❄️':day===19?'💜':day===20?'🧖🏻‍♂️':day===21?'💄':day===22?'💅':day===23?'🎅':day===24?'🎁':'✧';
  const label=day===1?'Cartita':day===2?'Fotografía':day===3?'Detalles':day===4?'Recuerdo':day===5?'Canción':day===6?'Promesa':day===7?'Quiz':day===8?'SORPRESA':day===9?'Puzzle':day===10?'UNA VISITA':day===11?'FIN DE CICLO':day===12?'AYUDA GATUNA':day===13?'SALVAR LA NAVIDAD':day===14?'Fotografía':day===15?'SORPRESA':day===16?'Recuerdo':day===17?'CANCION':day===18?'Quiz navideño':day===19?'Quiz':day===24?'Feliz Navidad':day===20?'SORPRESA':day===21?'ADIVINA':day===22?'SORPRESA':day===23?'SALIDA':'Por definir';
