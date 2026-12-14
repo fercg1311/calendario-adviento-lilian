@@ -805,6 +805,122 @@ function openDay(day){
    });
   };
   renderKitty();
+ }else if(day===13){
+  let mission=0;
+  const intro=()=>show(`<div style="border-radius:22px;padding:23px 18px;background:linear-gradient(160deg,#173f35,#285c49 58%,#8d2937);color:#fff;text-align:center">
+   <div style="font-size:12px;letter-spacing:3px;color:#f6dba9;font-weight:800">DÍA 13 · OPERACIÓN NAVIDAD</div>
+   <div style="font-size:24px;letter-spacing:7px;color:#f6dba9">✦ ❄ ✦ ❄ ✦</div>
+   <div style="font-size:58px;margin:8px 0">🚨🎄🎁</div>
+   <h2 style="font: bold 27px Georgia,serif;color:#fff;margin:4px 0 12px">¡Tenemos una emergencia!</h2>
+   <div style="padding:16px;border-radius:15px;background:#fffaf0;color:#4b3933;text-align:left;line-height:1.65">
+    <p>¡Ayuda, ayudaaaa! 😱 El Grinch ha aparecido en el Polo Norte y quiere llevarse todos los regalos.</p>
+    <p>Santa encontró huellas verdes, una nota sospechosa y señales de que el Grinch no está trabajando solo...</p>
+    <p><strong>Necesitamos a nuestra mejor detective para descubrir quién está detrás de esta fechoría y salvar la Navidad.</strong></p>
+   </div>
+   <p style="color:#f8e7c8;margin:17px 0 10px">¿Aceptas ayudar a Santa?</p>
+   <button id="startXmasMission" style="border:0;border-radius:30px;padding:14px 22px;background:#f2d18d;color:#553b2d;font-weight:900;letter-spacing:1px;cursor:pointer">¡ACEPTO LA MISIÓN! 🎅</button>
+  </div>`);
+  const renderMission=()=>{
+   if(mission===0){
+    show(`<div style="border-radius:22px;padding:22px 17px;background:linear-gradient(160deg,#173f35,#285c49);color:white;text-align:center">
+     <div style="font-size:12px;letter-spacing:2px;color:#f6dba9">MISIÓN 1 DE 3 · INVESTIGACIÓN</div><div style="font-size:19px;letter-spacing:6px;color:#f6dba9">❄ ✦ ❄</div><div style="font-size:48px;margin:8px">🔍👣🎄</div>
+     <h2 style="font: bold 25px Georgia,serif;color:white">Las huellas misteriosas</h2>
+     <p style="color:#fff8e9;font-weight:600;text-shadow:0 1px 3px #102b24">Santa encontró tres rastros en la nieve. Hay <strong style="color:#ffe3a6">dos pistas sospechosas</strong>. ¡Encuéntralas a ambas!</p>
+     <div style="display:grid;gap:10px;margin:18px 0">
+      <button data-clue="0" style="padding:14px;border-radius:13px;border:2px solid #e8d6b7;background:#fffaf0;color:#493a2d;font-weight:700;cursor:pointer">🐾 Huellitas pequeñas</button>
+      <button data-clue="1" style="padding:14px;border-radius:13px;border:2px solid #e8d6b7;background:#fffaf0;color:#493a2d;font-weight:700;cursor:pointer">🥤 Botellas de Coca-Cola vacías</button>
+      <button data-clue="2" style="padding:14px;border-radius:13px;border:2px solid #e8d6b7;background:#fffaf0;color:#493a2d;font-weight:700;cursor:pointer">💚 Huellas verdes y peludas</button>
+     </div><div id="clueFeedback" style="min-height:28px;color:#ffe6b7;font-weight:700"></div>
+     <button id="clueContinue" style="display:none;border:0;border-radius:30px;padding:13px 20px;background:#f2d18d;color:#553b2d;font-weight:900;cursor:pointer">SEGUIR INVESTIGANDO →</button>
+    </div>`);
+    const foundClues=new Set();
+    document.querySelectorAll('[data-clue]').forEach(b=>b.addEventListener('click',()=>{
+     const fb=document.getElementById('clueFeedback');
+     const clue=b.dataset.clue;
+     if(clue==='1'||clue==='2'){
+      foundClues.add(clue);b.disabled=true;b.style.borderColor='#82c99a';b.style.background='#eaf8ed';b.style.opacity='1';
+      if(foundClues.size===2){fb.textContent='¡Encontraste las dos pistas! 💚🥤 Las huellas son del Grinch… ¡y esas Coca-Colas parecen ser de tu cómplice!';document.getElementById('clueContinue').style.display='inline-block';}
+      else{fb.textContent=clue==='2'?'¡Primera pista! 💚 ¡Huellas verdes y peludas! Ahora busca la otra…':'¡Una pista sospechosa! 🥤 ¿Quién habrá dejado esas Coca-Colas? Falta una…';}
+     }else{fb.textContent='Mmm… estas huellitas no parecen ser de los sospechosos. Busca las otras dos pistas. 🕵️‍♀️';b.disabled=true;b.style.opacity='.5';}
+    }));
+    document.getElementById('clueContinue').addEventListener('click',()=>{mission=1;renderMission();});
+   }else if(mission===1){
+    show(`<div style="border-radius:22px;padding:22px 17px;background:linear-gradient(155deg,#6f101b,#b32632 58%,#e3a45b);color:white;text-align:center">
+     <div style="font-size:12px;letter-spacing:2px;color:#ffe1c6">MISIÓN 2 DE 3 · RESCATE</div><div style="font-size:19px;letter-spacing:6px;color:#ffe1c6">✦ ❄ ✦</div><div style="font-size:48px;margin:8px">🎁📜🥤</div>
+     <h2 style="font: bold 25px Georgia,serif;color:white">La nota del Grinch</h2>
+     <div style="padding:17px;border-radius:15px;background:#fffaf0;color:#493a2d;line-height:1.6;text-align:left">
+      <em>«Jo, jo, jo… Santa jamás descubrirá mi escondite. Los regalos están donde el frío nunca se va y las luces brillan toda la noche. Y no estoy solo… mi cómplice conoce muy bien a Santa. Dice que nunca le trajo sus regalos de navidad, jsjsjs.»</em>
+     </div>
+     <p style="color:#fff8ed;font-weight:700;text-shadow:0 1px 3px #651c25">¿Dónde crees que escondió los regalos?</p>
+     <div style="display:grid;gap:10px;margin:17px 0">
+      <button data-hide="0" style="padding:13px;border-radius:13px;border:2px solid #e8d6b7;background:#fffaf0;color:#493a2d;font-weight:700;cursor:pointer">🏖️ En una playa tropical</button>
+      <button data-hide="1" style="padding:13px;border-radius:13px;border:2px solid #e8d6b7;background:#fffaf0;color:#493a2d;font-weight:700;cursor:pointer">🥤 En una fábrica abandonada de Coca-Cola</button>
+      <button data-hide="2" style="padding:13px;border-radius:13px;border:2px solid #e8d6b7;background:#fffaf0;color:#493a2d;font-weight:700;cursor:pointer">🌵 En medio del desierto</button>
+     </div><div id="hideFeedback" style="min-height:28px;color:#ffe6b7;font-weight:700"></div>
+     <button id="hideContinue" style="display:none;border:0;border-radius:30px;padding:13px 20px;background:#f2d18d;color:#553b2d;font-weight:900;cursor:pointer">DESCUBRIR AL CÓMPLICE →</button>
+    </div>`);
+    document.querySelectorAll('[data-hide]').forEach(b=>b.addEventListener('click',()=>{
+     const fb=document.getElementById('hideFeedback');
+     if(b.dataset.hide==='1'){fb.textContent='¡Eso es! ¡Los regalos están escondidos en una fábrica abandonada de Coca-Cola! 🥤';document.getElementById('hideContinue').style.display='inline-block';}
+     else{fb.textContent='No parece un escondite muy navideño… ¡Prueba otra vez!';b.disabled=true;b.style.opacity='.5';}
+    }));
+    document.getElementById('hideContinue').addEventListener('click',()=>{mission=2;renderMission();});
+   }else if(mission===2){
+    show(`<div style="border-radius:22px;padding:22px 17px;background:linear-gradient(155deg,#211b45,#49366d 58%,#a16c45);color:white;text-align:center">
+     <div style="font-size:12px;letter-spacing:2px;color:#f8dfae">MISIÓN 3 DE 3 · EL GRAN MISTERIO</div><div style="font-size:19px;letter-spacing:6px;color:#f8dfae">❄ ✧ ❄</div><div style="font-size:48px;margin:8px">🕵️‍♀️💚🎄</div>
+     <h2 style="font: bold 25px Georgia,serif;color:white">¿Quién es el cómplice?</h2>
+     <p style="color:#fff8ed;font-weight:600;text-shadow:0 1px 3px #211b45">¡Encontraste los regalos! Pero la nota dice que el Grinch tiene un ayudante que conoce muy bien a Santa…</p>
+     <p style="font-weight:800;color:#ffe6b7">¿Quién crees que está detrás de todo?</p>
+     <div style="display:grid;gap:10px;margin:17px 0">
+      <button data-accomplice="0" style="padding:14px;border-radius:13px;border:2px solid #e8d6b7;background:#fffaf0;color:#493a2d;font-weight:700;cursor:pointer">🧝 Un elfo travieso</button>
+      <button data-accomplice="1" style="padding:14px;border-radius:13px;border:2px solid #e8d6b7;background:#fffaf0;color:#493a2d;font-weight:700;cursor:pointer">🦌 Un reno sospechoso</button>
+      <button data-accomplice="2" style="padding:14px;border-radius:13px;border:2px solid #e8d6b7;background:#fffaf0;color:#493a2d;font-weight:700;cursor:pointer">🥰 ¡Mi novio!</button>
+     </div><div id="accompliceFeedback" style="min-height:28px;color:#ffe6b7;font-weight:700"></div>
+     <button id="confrontGrinch" style="display:none;border:0;border-radius:30px;padding:13px 20px;background:#f2d18d;color:#553b2d;font-weight:900;cursor:pointer">¡ENFRENTAR AL GRINCH! 🎄</button>
+    </div>`);
+    document.querySelectorAll('[data-accomplice]').forEach(b=>b.addEventListener('click',()=>{
+     const fb=document.getElementById('accompliceFeedback');
+     if(b.dataset.accomplice==='2'){fb.textContent='¡LO DESCUBRISTE! 😱 ¡Tu novio era el cómplice secreto del Grinch!';document.getElementById('confrontGrinch').style.display='inline-block';}
+     else{fb.textContent='Nooo… ¡hay algo que no encaja! Investiga un poquito más. 👀';b.disabled=true;b.style.opacity='.5';}
+    }));
+    document.getElementById('confrontGrinch').addEventListener('click',()=>{
+     show(`<div style="border-radius:22px;padding:23px 18px;background:linear-gradient(160deg,#173f35,#285c49 58%,#8d2937);color:white;text-align:center">
+      <div style="font-size:12px;letter-spacing:3px;color:#f6dba9">CONFESIÓN DEL CÓMPLICE · DÍA 13</div><div style="font-size:20px;letter-spacing:7px;color:#f6dba9">✦ ❄ ✦ ❄ ✦</div><div style="font-size:58px;margin:8px">😈💚🎅</div>
+      <h2 style="font: bold 27px Georgia,serif;color:white">¡Me atrapaste!</h2>
+      <div style="padding:17px;border-radius:15px;background:#fffaf0;color:#493a2d;text-align:left;line-height:1.65">
+       <p>Bueno, amor… tengo que confesar algo. 🤭</p>
+       <p>¡Yo era el cómplice del Grinch! Planeamos esta travesura para convertirte en la heroína de la Navidad. Pero el Grinch se emocionó demasiado y quiso llevarse todos los regalos.</p>
+       <p>Ahora que descubriste nuestro secreto, tenemos que detenerlo juntos. ❤️</p>
+      </div>
+      <div style="font-size:48px;margin:15px">🎁🎁🎁</div>
+      <button id="saveChristmas" style="border:0;border-radius:30px;padding:14px 22px;background:#f2d18d;color:#553b2d;font-weight:900;letter-spacing:1px;cursor:pointer">¡SALVAR LA NAVIDAD! ✨</button>
+     </div>`);
+     document.getElementById('saveChristmas').addEventListener('click',()=>show(`<div style="border-radius:22px;padding:25px 18px;background:linear-gradient(160deg,#173f35,#285c49 58%,#8d2937);color:white;text-align:center">
+      <div style="font-size:12px;letter-spacing:3px;color:#f6dba9">MISIÓN CUMPLIDA</div><div style="font-size:20px;letter-spacing:7px;color:#f6dba9">✦ ❄ ✦ ❄ ✦</div><div style="font-size:62px;margin:8px">🎄🎉🎁</div>
+      <h2 style="font: bold 28px Georgia,serif;color:white">¡La Navidad está a salvo!</h2>
+      <p style="color:#fff8e9;font-weight:600;text-shadow:0 1px 3px #102b24">Los regalos han vuelto al taller, Santa está feliz y el Grinch… tendrá que portarse bien este año. 😌</p>
+      <div style="margin:18px auto;padding:17px;border:2px dashed #e6c78c;border-radius:17px;background:#ffffff16">
+       <div style="font-size:43px">🏅</div><h3 style="font: bold 21px Georgia,serif;color:#f7dfb1">HEROÍNA OFICIAL DE LA NAVIDAD</h3>
+       <p style="color:#fff8e9;font-weight:600;text-shadow:0 1px 3px #102b24">Condecorada por Santa por su valentía, inteligencia y espíritu navideño. ❤️</p>
+      </div>
+      <p style="color:#f7dfb1;font-size:13px">P. D. El cómplice tiene una conexión muy especial con el día 13… ¡Era otra pista! 🤭</p>
+     </div>`));
+    });
+   }
+  };
+  intro();
+  document.getElementById('startXmasMission').addEventListener('click',()=>{mission=0;renderMission();});
+ }else if(day===14){
+  show(`<div style="text-align:center">
+   <div class="day-label">Día 14 · Un recuerdo nuestro</div>
+   <h2 style="margin-bottom:8px">Nuestra primera gran videollamada ❤️</h2>
+   <img src="assets/fotos/foto%20dia%2014.jpeg" alt="Nuestra primera gran videollamada" style="display:block;width:100%;max-width:430px;max-height:560px;object-fit:contain;margin:14px auto;border:2px solid #c98d91;border-radius:20px;box-shadow:0 8px 24px #5b30301a">
+   <div style="max-width:470px;margin:16px auto 0;padding:18px 17px;border-radius:18px;background:linear-gradient(145deg,#fff5ed,#f9e8e4);color:#684b4d;text-align:left;line-height:1.7">
+    <p style="font: bold 20px Georgia,serif;text-align:center;color:#a34e57;margin:0 0 10px">Por más momentos como este, amor. ❤️</p>
+    <p style="margin:0">Nuestra primera gran videollamada es uno de esos recuerdos que guardo con muchísimo cariño. Me encanta poder verte, compartir risas y sentirte cerquita incluso cuando estamos lejos. Te amo muchooo mi niña ❤️. Pd: Ese vestido rojo te queda estupendo 🥰 muero por vertelo puesto mi amor. <strong>❤️</strong></p>
+   </div>
+   <div class="ornament" style="margin-top:15px">♡ ✧ ♡</div>
+  </div>`);
  }else if(day===18){
   const christmasQuestions=[
    {q:"¿En qué fecha se celebra la Navidad tradicionalmente?",opts:["24 de diciembre","25 de diciembre","31 de diciembre"],a:1,why:"La Navidad se celebra tradicionalmente el 25 de diciembre. 🎄"},
@@ -873,14 +989,14 @@ function showPatienceMessage(){
  show(`<div style="padding:12px 4px 8px"><div style="font-size:34px;margin-bottom:12px">❤️</div><h2 style="font-family:Georgia,serif;color:#80545a;font-size:23px">Paciencia, amor, aún no es el día.</h2><div class="ornament">✧ ♥ ✧</div></div>`);
 }
 for(let day=1;day<=24;day++){
- const door=document.createElement('button');door.className='door'+(day<=12?' special':'');door.type='button';
+ const door=document.createElement('button');door.className='door'+(day<=13?' special':'');door.type='button';
  door.setAttribute('aria-label',`Abrir día ${day}`);
  const symbol=day===1?'💌':day===2?'🖼️':day===3?'🥰':day===4?'🏛️':day===5?'☕':day===6?'❤️':day===7?'🥤':day===8?'🍀':day===9?'🧩':day===10?'🛸':day===11?'📚':day===12?'🐱':day===13?'🎄':day===14?'📸':day===15?'🌠':day===16?'🍕':day===17?'😘':day===18?'❄️':day===19?'💜':day===20?'🧖🏻‍♂️':day===21?'💄':day===22?'💅':day===23?'🎅':day===24?'🎁':'✧';
  const label=day===1?'Cartita':day===2?'Fotografía':day===3?'Detalles':day===4?'Recuerdo':day===5?'Canción':day===6?'Promesa':day===7?'Quiz':day===8?'SORPRESA':day===9?'Puzzle':day===10?'UNA VISITA':day===11?'FIN DE CICLO':day===12?'AYUDA GATUNA':day===13?'SALVAR LA NAVIDAD':day===14?'Fotografía':day===15?'SORPRESA':day===16?'Recuerdo':day===17?'CANCION':day===18?'Quiz navideño':day===19?'Quiz':day===24?'Feliz Navidad':day===20?'SORPRESA':day===21?'ADIVINA':day===22?'SORPRESA':day===23?'SALIDA':'Por definir';
  door.innerHTML=`<span class="number">${String(day).padStart(2,'0')}</span><span class="symbol" aria-hidden="true">${symbol}</span><span class="tiny">${label}</span>`;
  door.addEventListener('click',()=>{
   
-  lastFocused=door;if(day>12){showPatienceMessage();return;}openDay(day)
+  lastFocused=door;if(day>14){showPatienceMessage();return;}openDay(day)
  });calendar.appendChild(door);
 }
 function closeModal(){backdrop.classList.remove('show');if(lastFocused)lastFocused.focus()}
