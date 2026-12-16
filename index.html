@@ -154,13 +154,14 @@ footer .heart{color:#e6a5a5;font-size:16px}
 .day17-theme{padding:22px 16px;border-radius:24px;background:radial-gradient(circle at 85% 8%,#d8e5f0 0,transparent 28%),linear-gradient(145deg,#e9edf5,#dce4ef 55%,#f1e5e5);border:1px solid #c4d2e2;box-shadow:0 12px 28px #344c6a20}
 .day24-intro{padding:23px 17px;border-radius:24px;background:radial-gradient(circle at 8% 5%,#f5d8c4 0,transparent 28%),radial-gradient(circle at 95% 95%,#e7d7b4 0,transparent 30%),linear-gradient(145deg,#fff4df,#f3e0d1 52%,#ead9d2);border:1px solid #d9b99b;box-shadow:0 12px 30px #70452d24}
 .day-theme-kicker{font-size:28px;margin:0 0 7px;text-align:center}
-.day15-sky{position:relative;overflow:hidden;max-width:390px;height:190px;margin:16px auto 18px;border:1px solid #d8c3b2;border-radius:18px;background:linear-gradient(180deg,#18233f 0%,#354365 58%,#725b76 100%);box-shadow:0 8px 22px rgba(45,35,66,.16)}
-.day15-sky:before{content:"✦  ·   ✧      ·  ✦       ·     ✧";position:absolute;inset:18px 10px;color:#fff1d2;letter-spacing:13px;font-size:13px;opacity:.9}
+.day15-sky{position:relative;overflow:hidden;max-width:390px;height:190px;margin:16px auto 18px;border:1px solid #d9b9d0;border-radius:18px;background:radial-gradient(ellipse at 18% 28%,rgba(255,190,218,.78),transparent 31%),radial-gradient(ellipse at 82% 20%,rgba(174,166,255,.82),transparent 34%),radial-gradient(ellipse at 58% 92%,rgba(255,190,133,.62),transparent 38%),linear-gradient(155deg,#31265d 0%,#65518d 48%,#bd7898 100%);box-shadow:0 10px 26px rgba(75,45,91,.24),inset 0 0 34px rgba(255,255,255,.13)}
+.day15-sky:before{content:"✦  ·   ✧      ·  ✦       ·     ✧";position:absolute;inset:18px 10px;color:#fff8dc;letter-spacing:13px;font-size:14px;opacity:1;text-shadow:0 0 8px #fff,0 0 18px rgba(255,224,164,.9)}
+.day15-sky:after{content:"✧      ·       ✦          ·      ✧";position:absolute;left:8px;right:8px;bottom:20px;color:#ffe6f3;letter-spacing:15px;font-size:12px;opacity:.9;text-shadow:0 0 10px #fff;pointer-events:none}
 .day15-star{position:absolute;top:48px;left:-80px;font-size:30px;color:#fff4c7;text-shadow:0 0 8px #fff,0 0 20px #ffe7a1;animation:day15shoot 3.2s ease-in-out infinite}
 .day15-star:after{content:"";position:absolute;width:90px;height:2px;right:19px;top:18px;transform:rotate(-18deg);transform-origin:right;background:linear-gradient(90deg,transparent,#fff1c2)}
 @keyframes day15shoot{0%{left:-80px;top:125px;opacity:0}12%{opacity:1}72%{left:calc(100% + 10px);top:15px;opacity:1}100%{left:calc(100% + 10px);top:15px;opacity:0}}
-.day15-moon{position:absolute;right:28px;bottom:22px;font-size:35px;opacity:.9}
-.day15-wish{max-width:390px;margin:0 auto;padding:20px 18px;border:1px solid #e4d2b9;border-radius:16px;background:#fffaf2;box-shadow:0 7px 20px rgba(83,48,44,.08)}
+.day15-moon{position:absolute;right:28px;bottom:22px;font-size:38px;opacity:1;color:#fff1c9;text-shadow:0 0 9px #fff4c9,0 0 22px #ffc9e2;z-index:1}
+.day15-wish{max-width:390px;margin:0 auto;padding:20px 18px;border:1px solid #e8c6d6;border-radius:18px;background:radial-gradient(circle at 100% 0%,rgba(255,220,235,.9),transparent 36%),linear-gradient(145deg,#fffaf3 0%,#fff0f2 55%,#f1eaff 100%);box-shadow:0 9px 24px rgba(116,70,111,.13)}
 
 
 .day9-puzzle-wrap{max-width:420px;margin:16px auto 8px}
@@ -989,14 +990,14 @@ function showPatienceMessage(){
  show(`<div style="padding:12px 4px 8px"><div style="font-size:34px;margin-bottom:12px">❤️</div><h2 style="font-family:Georgia,serif;color:#80545a;font-size:23px">Paciencia, amor, aún no es el día.</h2><div class="ornament">✧ ♥ ✧</div></div>`);
 }
 for(let day=1;day<=24;day++){
- const door=document.createElement('button');door.className='door'+(day<=13?' special':'');door.type='button';
+ const door=document.createElement('button');door.className='door'+(day<=14?' special':'');door.type='button';
  door.setAttribute('aria-label',`Abrir día ${day}`);
  const symbol=day===1?'💌':day===2?'🖼️':day===3?'🥰':day===4?'🏛️':day===5?'☕':day===6?'❤️':day===7?'🥤':day===8?'🍀':day===9?'🧩':day===10?'🛸':day===11?'📚':day===12?'🐱':day===13?'🎄':day===14?'📸':day===15?'🌠':day===16?'🍕':day===17?'😘':day===18?'❄️':day===19?'💜':day===20?'🧖🏻‍♂️':day===21?'💄':day===22?'💅':day===23?'🎅':day===24?'🎁':'✧';
  const label=day===1?'Cartita':day===2?'Fotografía':day===3?'Detalles':day===4?'Recuerdo':day===5?'Canción':day===6?'Promesa':day===7?'Quiz':day===8?'SORPRESA':day===9?'Puzzle':day===10?'UNA VISITA':day===11?'FIN DE CICLO':day===12?'AYUDA GATUNA':day===13?'SALVAR LA NAVIDAD':day===14?'Fotografía':day===15?'SORPRESA':day===16?'Recuerdo':day===17?'CANCION':day===18?'Quiz navideño':day===19?'Quiz':day===24?'Feliz Navidad':day===20?'SORPRESA':day===21?'ADIVINA':day===22?'SORPRESA':day===23?'SALIDA':'Por definir';
  door.innerHTML=`<span class="number">${String(day).padStart(2,'0')}</span><span class="symbol" aria-hidden="true">${symbol}</span><span class="tiny">${label}</span>`;
  door.addEventListener('click',()=>{
   
-  lastFocused=door;if(day>14){showPatienceMessage();return;}openDay(day)
+  lastFocused=door;if(day>15){showPatienceMessage();return;}openDay(day)
  });calendar.appendChild(door);
 }
 function closeModal(){backdrop.classList.remove('show');if(lastFocused)lastFocused.focus()}
