@@ -47,6 +47,14 @@ footer .heart{color:#e6a5a5;font-size:16px}
 .modal.day10-modal p{color:#665775}
 .modal.day10-modal .ornament{color:#a27bc4}
 .modal.day10-modal .close{color:#725987}
+/* Día 16: collage alegre de pizza y recuerdos — coral, durazno y rosa */
+.modal.day16-modal{background:radial-gradient(ellipse at 8% 8%,rgba(255,220,157,.78),transparent 34%),radial-gradient(ellipse at 94% 12%,rgba(255,174,177,.62),transparent 36%),radial-gradient(ellipse at 50% 100%,rgba(255,205,164,.58),transparent 44%),linear-gradient(145deg,#fff2dc 0%,#ffe4df 48%,#f8ddeb 100%);border:1px solid rgba(226,151,139,.72);box-shadow:0 22px 70px rgba(116,55,55,.30),inset 0 0 38px rgba(255,255,255,.62)}
+.modal.day16-modal:before{content:"✦  ♡  ✧  🍕  ✧  ♡  ✦";display:block;color:#c47b70;letter-spacing:3px;font:15px Georgia,serif;margin:-12px 0 12px;text-shadow:0 0 12px rgba(255,184,155,.7)}
+.modal.day16-modal .day-label{color:#b66d68}
+.modal.day16-modal h2{color:#874e56}
+.modal.day16-modal p{color:#76515a}
+.modal.day16-modal .ornament{color:#cf827d}
+.modal.day16-modal .close{color:#9c5c61}
 @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
 .close{position:absolute;top:9px;right:12px;border:0;background:transparent;color:#77515b;font:26px Arial,sans-serif;cursor:pointer;padding:4px 8px}
 .day-label{color:#9b6b55;font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
@@ -279,7 +287,7 @@ const modalContent=document.getElementById('modalContent');
 const closeButton=document.getElementById('closeModal');
 let lastFocused=null;
 const generic=(day)=>`<div class="day-label">Día ${String(day).padStart(2,'0')}</div><h2>Una sorpresa para ti</h2><div class="generic-placeholder">TEXTO AQUI</div><div class="ornament">✧ ♥ ✧</div>`;
-function show(content){modalContent.innerHTML=content;const modalEl=document.getElementById('modal');modalEl.classList.toggle('day9-modal',/Día 09/.test(content));modalEl.classList.toggle('day10-modal',/Día 10/.test(content));backdrop.classList.add('show');closeButton.focus()}
+function show(content){modalContent.innerHTML=content;const modalEl=document.getElementById('modal');modalEl.classList.toggle('day9-modal',/Día 09/.test(content));modalEl.classList.toggle('day10-modal',/Día 10/.test(content));modalEl.classList.toggle('day16-modal',/Día 16/.test(content));backdrop.classList.add('show');closeButton.focus()}
 
 function revealDay7(fellForIt){
  const message=fellForIt?'<p class="quiz-joke">JAJAJA, ¡caíste! jssjs 🤭</p>':'<p class="quiz-joke">¡Esa era! Sabía que no te dejarías convencer. 😘</p>';
@@ -990,14 +998,14 @@ function showPatienceMessage(){
  show(`<div style="padding:12px 4px 8px"><div style="font-size:34px;margin-bottom:12px">❤️</div><h2 style="font-family:Georgia,serif;color:#80545a;font-size:23px">Paciencia, amor, aún no es el día.</h2><div class="ornament">✧ ♥ ✧</div></div>`);
 }
 for(let day=1;day<=24;day++){
- const door=document.createElement('button');door.className='door'+(day<=14?' special':'');door.type='button';
+ const door=document.createElement('button');door.className='door'+(day<=16?' special':'');door.type='button';
  door.setAttribute('aria-label',`Abrir día ${day}`);
  const symbol=day===1?'💌':day===2?'🖼️':day===3?'🥰':day===4?'🏛️':day===5?'☕':day===6?'❤️':day===7?'🥤':day===8?'🍀':day===9?'🧩':day===10?'🛸':day===11?'📚':day===12?'🐱':day===13?'🎄':day===14?'📸':day===15?'🌠':day===16?'🍕':day===17?'😘':day===18?'❄️':day===19?'💜':day===20?'🧖🏻‍♂️':day===21?'💄':day===22?'💅':day===23?'🎅':day===24?'🎁':'✧';
  const label=day===1?'Cartita':day===2?'Fotografía':day===3?'Detalles':day===4?'Recuerdo':day===5?'Canción':day===6?'Promesa':day===7?'Quiz':day===8?'SORPRESA':day===9?'Puzzle':day===10?'UNA VISITA':day===11?'FIN DE CICLO':day===12?'AYUDA GATUNA':day===13?'SALVAR LA NAVIDAD':day===14?'Fotografía':day===15?'SORPRESA':day===16?'Recuerdo':day===17?'CANCION':day===18?'Quiz navideño':day===19?'Quiz':day===24?'Feliz Navidad':day===20?'SORPRESA':day===21?'ADIVINA':day===22?'SORPRESA':day===23?'SALIDA':'Por definir';
  door.innerHTML=`<span class="number">${String(day).padStart(2,'0')}</span><span class="symbol" aria-hidden="true">${symbol}</span><span class="tiny">${label}</span>`;
  door.addEventListener('click',()=>{
   
-  lastFocused=door;if(day>15){showPatienceMessage();return;}openDay(day)
+  lastFocused=door;if(day>17){showPatienceMessage();return;}openDay(day)
  });calendar.appendChild(door);
 }
 function closeModal(){backdrop.classList.remove('show');if(lastFocused)lastFocused.focus()}
