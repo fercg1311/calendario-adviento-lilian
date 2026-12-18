@@ -993,20 +993,84 @@ function openDay(day){
    });
   };
   renderChristmasQuestion();
+ }else if(day===19){
+  const btsQuestions=[
+   {q:"¿En qué ciudad se formó BTS?",opts:["Busan","Seúl","Daegu"],a:1,why:"BTS se formó en Seúl, Corea del Sur. 💜"},
+   {q:"¿Cuál es el nombre artístico de Jung Hoseok?",opts:["Jin","J-Hope","Jungkook"],a:1,why:"Jung Hoseok es J-Hope, nuestro sunshine. ☀️"},
+   {q:"¿Quién es el líder de BTS?",opts:["RM","J-Hope","Suga"],a:0,why:"Kim Namjoon, conocido como RM, es el líder de BTS. 🐨"},
+   {q:"¿Cuál es el nombre real de Jin?",opts:["Kim Seokjin","Jeon Jungkook","Min Yoongi"],a:0,why:"El nombre real de Jin es Kim Seokjin. ¡Worldwide Handsome! ✨"},
+   {q:"¿Cuál es el nombre real de Jimin?",opts:["Park Ji-min","Kim Taehyung","Jeon Jungkook"],a:0,why:"¡Sí! Jimin se llama Park Ji-min. Nuestro Mochi. 🐥"}
+  ];
+  let btsIndex=0,btsScore=0;
+  const renderBtsQuestion=()=>{
+   const q=btsQuestions[btsIndex];
+   const progress=((btsIndex)/btsQuestions.length)*100;
+   show(`<div style="position:relative;overflow:hidden;border-radius:22px;padding:22px 17px;background:linear-gradient(145deg,#21143f,#40245e 58%,#7d4b91);color:#fff;text-align:center;box-shadow:0 12px 30px #34204a35">
+    <div style="font-size:12px;letter-spacing:3px;color:#e8c9f4;font-weight:800">BTS · ARMY SPECIAL</div>
+    <div style="font-size:42px;margin:5px 0">💜</div>
+    <h2 style="font: bold 25px Georgia,serif;color:#fff;margin:4px 0 7px">¡Hora de demostrar tu amor por BTS!</h2>
+    <p style="font-size:13px;color:#eadcf1;margin:0 0 17px">Responde una pregunta a la vez. ¡Solo avanzas cuando aciertes! 🤭</p>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:#f0dff7;margin-bottom:7px"><span>MISSION ${btsIndex+1} / ${btsQuestions.length}</span><span>💜 ${btsScore} aciertos</span></div>
+    <div style="height:8px;background:#ffffff35;border-radius:20px;overflow:hidden;margin-bottom:20px"><div style="height:100%;width:${progress}%;background:linear-gradient(90deg,#e8b8f7,#fff);border-radius:20px;transition:width .3s"></div></div>
+    <div style="padding:20px 15px;border-radius:17px;background:#fff;color:#352044;box-shadow:0 5px 18px #170d2b35">
+     <div style="font-size:12px;letter-spacing:2px;color:#9364a7;font-weight:800;margin-bottom:9px">💿 PREGUNTA ${btsIndex+1}</div>
+     <h3 style="font: bold 21px Georgia,serif;line-height:1.35;margin:0">${q.q}</h3>
+     <div id="btsOptions" style="display:grid;gap:10px;margin-top:19px">
+      ${q.opts.map((option,i)=>'<button type="button" data-bts-choice="'+i+'" style="border:2px solid #d8c2e5;background:linear-gradient(100deg,#fbf7ff,#f4eafb);border-radius:13px;padding:13px 12px;color:#38244a;font-size:16px;font-weight:700;text-align:left;cursor:pointer;transition:all .2s"><span style="display:inline-flex;width:27px;height:27px;align-items:center;justify-content:center;border-radius:50%;background:#6d4a85;color:white;margin-right:9px;font-size:13px">'+String.fromCharCode(65+i)+'</span>'+option+'</button>').join('')}
+     </div>
+     <div id="btsFeedback" aria-live="polite" style="min-height:28px;margin-top:13px;font-size:14px;font-weight:700;color:#704c86"></div>
+     <button id="btsNext" type="button" style="display:none;width:100%;margin-top:8px;border:0;border-radius:30px;padding:14px;background:linear-gradient(90deg,#6f478b,#a875b8);color:white;font-weight:800;letter-spacing:1px;cursor:pointer">${btsIndex===btsQuestions.length-1?'RECLAMAR MI MEDALLA 🏅':'SIGUIENTE MISIÓN →'}</button>
+    </div>
+    <div style="font-size:11px;letter-spacing:2px;color:#e6d2ef;margin-top:17px">BORAHAE, ARMY 💜</div>
+   </div>`);
+   document.querySelectorAll('[data-bts-choice]').forEach(btn=>btn.addEventListener('click',()=>{
+    const selected=Number(btn.dataset.btsChoice);
+    const feedback=document.getElementById('btsFeedback');
+    if(selected===q.a){
+     btsScore++;
+     document.querySelectorAll('[data-bts-choice]').forEach(b=>{b.disabled=true;b.style.opacity='.55';b.style.cursor='default';});
+     btn.style.opacity='1';btn.style.borderColor='#5a9b75';btn.style.background='#edfff2';
+     feedback.style.color='#39764e';feedback.textContent='✨ ¡CORRECTO! '+q.why;
+     document.getElementById('btsNext').style.display='block';
+    }else{
+     feedback.style.color='#a34d68';feedback.textContent='¡Casi, ARMY! 💜 Inténtalo otra vez, tú puedes.';
+     btn.style.borderColor='#d77b91';btn.style.background='#fff0f3';
+     btn.disabled=true;
+    }
+   }));
+   document.getElementById('btsNext').addEventListener('click',()=>{
+    if(btsIndex<btsQuestions.length-1){btsIndex++;renderBtsQuestion();}
+    else{
+     show(`<div style="position:relative;overflow:hidden;border-radius:22px;padding:24px 18px;background:linear-gradient(145deg,#21143f,#40245e 58%,#7d4b91);color:#fff;text-align:center;box-shadow:0 12px 30px #34204a35">
+      <div style="font-size:13px;letter-spacing:3px;color:#ead1f5;font-weight:800">BTS · ARMY SPECIAL</div>
+      <div style="font-size:50px;margin:10px 0">🏅</div><h2 style="font: bold 27px Georgia,serif;color:#fff;margin:5px 0">¡MISIÓN COMPLETADA!</h2>
+      <p style="color:#f0dff7">Has superado las cinco misiones ARMY.</p>
+      <div style="width:180px;height:180px;margin:20px auto;border-radius:50%;background:radial-gradient(circle,#fff9ff 0 43%,#d8b2d2 44% 48%,#9b6b9b 49% 54%,#f0d7ec 55% 62%,#a77ca3 63%);display:flex;align-items:center;justify-content:center;box-shadow:0 5px 18px #160b2b66">
+       <div style="width:120px;height:120px;border:2px solid #a77ca3;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#704a70;background:#fff9ff"><div style="font-size:27px">💜</div><strong style="font: bold 16px Georgia,serif;letter-spacing:1px">ARMY</strong><span style="font-size:10px;letter-spacing:1px">FAN DE HONOR</span></div>
+      </div>
+      <h3 style="font:italic 20px Georgia,serif;color:#fff">¡Eres una ARMY de corazón! 💜</h3>
+      <p style="color:#f0dff7">Resultado: <strong>${btsScore} de 5 respuestas correctas</strong>.</p>
+      <p style="color:#f0dff7">Esta medalla reconoce tu amor por BTS… ¡y especialmente por Jimin! 🤭🐥</p>
+      <div style="margin-top:18px;color:#e8c9f4;letter-spacing:3px">BORAHAE ♡</div>
+     </div>`);
+    }
+   });
+  };
+  renderBtsQuestion();
  }else{showPatienceMessage();}
 }
 function showPatienceMessage(){
  show(`<div style="padding:12px 4px 8px"><div style="font-size:34px;margin-bottom:12px">❤️</div><h2 style="font-family:Georgia,serif;color:#80545a;font-size:23px">Paciencia, amor, aún no es el día.</h2><div class="ornament">✧ ♥ ✧</div></div>`);
 }
 for(let day=1;day<=24;day++){
- const door=document.createElement('button');door.className='door'+(day<=18?' special':'');door.type='button';
+ const door=document.createElement('button');door.className='door'+(day<=19?' special':'');door.type='button';
  door.setAttribute('aria-label',`Abrir día ${day}`);
  const symbol=day===1?'💌':day===2?'🖼️':day===3?'🥰':day===4?'🏛️':day===5?'☕':day===6?'❤️':day===7?'🥤':day===8?'🍀':day===9?'🧩':day===10?'🛸':day===11?'📚':day===12?'🐱':day===13?'🎄':day===14?'📸':day===15?'🌠':day===16?'🍕':day===17?'😘':day===18?'❄️':day===19?'💜':day===20?'🧖🏻‍♂️':day===21?'💄':day===22?'💅':day===23?'🎅':day===24?'🎁':'✧';
  const label=day===1?'Cartita':day===2?'Fotografía':day===3?'Detalles':day===4?'Recuerdo':day===5?'Canción':day===6?'Promesa':day===7?'Quiz':day===8?'SORPRESA':day===9?'Puzzle':day===10?'UNA VISITA':day===11?'FIN DE CICLO':day===12?'AYUDA GATUNA':day===13?'SALVAR LA NAVIDAD':day===14?'Fotografía':day===15?'SORPRESA':day===16?'Recuerdo':day===17?'CANCION':day===18?'Quiz navideño':day===19?'Quiz':day===24?'Feliz Navidad':day===20?'SORPRESA':day===21?'ADIVINA':day===22?'SORPRESA':day===23?'SALIDA':'Por definir';
  door.innerHTML=`<span class="number">${String(day).padStart(2,'0')}</span><span class="symbol" aria-hidden="true">${symbol}</span><span class="tiny">${label}</span>`;
  door.addEventListener('click',()=>{
   
-  lastFocused=door;if(day>18){showPatienceMessage();return;}openDay(day)
+  lastFocused=door;if(day>19){showPatienceMessage();return;}openDay(day)
  });calendar.appendChild(door);
 }
 function closeModal(){backdrop.classList.remove('show');if(lastFocused)lastFocused.focus()}
