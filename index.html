@@ -932,10 +932,11 @@ function openDay(day){
   </div>`);
  }else if(day===18){
   const christmasQuestions=[
-   {q:"¿En qué fecha se celebra la Navidad tradicionalmente?",opts:["24 de diciembre","25 de diciembre","31 de diciembre"],a:1,why:"La Navidad se celebra tradicionalmente el 25 de diciembre. 🎄"},
-   {q:"¿Cómo se llama el reno más famoso de nariz roja?",opts:["Rodolfo","Cometa","Trueno"],a:0,why:"¡Es Rodolfo, el reno de la nariz roja que guía el trineo! 🦌"},
-   {q:"¿Qué se coloca tradicionalmente en la punta del árbol de Navidad?",opts:["Una campana","Una estrella","Una corona"],a:1,why:"La estrella en la punta del árbol representa la estrella de Belén. ⭐"},
-   {q:"¿Qué personaje reparte regalos durante la noche de Navidad?",opts:["El Conejo de Pascua","Papá Noel","El Hada de los Dientes"],a:1,why:"¡Papá Noel! También conocido como Santa Claus. 🎅"}
+   {q:"¿Qué representan tradicionalmente las cuatro velas de la corona de Adviento?",opts:["Las cuatro estaciones","Las cuatro semanas previas a Navidad","Los cuatro evangelios","Los cuatro regalos de los Reyes Magos"],a:1,why:"Representan las cuatro semanas del Adviento, el tiempo de preparación para la Navidad. 🕯️"},
+   {q:"¿Qué personaje de la tradición navideña tiene fama de asustar o castigar a los niños que se portan mal?",opts:["Papá Noel","El Grinch","Krampus","Frosty"],a:2,why:"¡Es Krampus! Es una figura del folclore alpino que aparece en algunas tradiciones navideñas. 👹"},
+   {q:"¿Cómo se llama el reno más famoso de Papá Noel por su nariz roja?",opts:["Donner","Comet","Rodolfo","Blitzen"],a:2,why:"¡Rodolfo! Su nariz roja ilumina el camino del trineo. 🦌"},
+   {q:"¿Qué planta navideña se relaciona con la tradición de darse un beso debajo de ella?",opts:["Muérdago","Flor de Pascua","Acebo","Pino"],a:0,why:"¡El muérdago! La tradición dice que quienes se encuentran debajo pueden darse un beso. 💋"},
+   {q:"¿En qué país se hizo muy popular la tradición de comer pollo frito de KFC durante la Navidad?",opts:["Corea del Sur","Japón","China","Tailandia"],a:1,why:"¡En Japón! Allí, una campaña publicitaria ayudó a convertirlo en una costumbre navideña. 🍗"}
   ];
   let christmasIndex=0,christmasScore=0;
   const renderChristmasQuestion=()=>{
@@ -980,10 +981,10 @@ function openDay(day){
       <div style="font-size:12px;letter-spacing:3px;color:#f7dfb1;font-weight:800">CHRISTMAS SPECIAL · MISIÓN CUMPLIDA</div>
       <div style="font-size:58px;margin:12px 0">🎅🎄🎁</div>
       <h2 style="font: bold 27px Georgia,serif;color:#fff;margin:5px 0">¡Eres una experta navideña!</h2>
-      <p style="color:#f8e9d4">Has completado los cuatro retos de Navidad.</p>
+      <p style="color:#f8e9d4">Has completado los cinco retos de Navidad.</p>
       <div style="margin:20px auto;padding:18px;border:2px dashed #e6c78c;border-radius:18px;background:#ffffff16">
        <div style="font-size:42px">🏅✨</div><h3 style="font: bold 21px Georgia,serif;color:#f7dfb1;margin:5px 0">ESPÍRITU NAVIDEÑO CERTIFICADO</h3>
-       <p style="color:#fff5e6">Resultado: <strong>${christmasScore} de 4 respuestas correctas</strong>.</p>
+       <p style="color:#fff5e6">Resultado: <strong>${christmasScore} de 5 respuestas correctas</strong>.</p>
        <p style="color:#fff5e6">¡Que nunca te falten la magia, las risas y los abrazos de Navidad! ❤️</p>
       </div>
       <div style="font-size:13px;color:#f7dfb1;letter-spacing:2px">MERRY CHRISTMAS ♡</div>
@@ -998,14 +999,14 @@ function showPatienceMessage(){
  show(`<div style="padding:12px 4px 8px"><div style="font-size:34px;margin-bottom:12px">❤️</div><h2 style="font-family:Georgia,serif;color:#80545a;font-size:23px">Paciencia, amor, aún no es el día.</h2><div class="ornament">✧ ♥ ✧</div></div>`);
 }
 for(let day=1;day<=24;day++){
- const door=document.createElement('button');door.className='door'+(day<=16?' special':'');door.type='button';
+ const door=document.createElement('button');door.className='door'+(day<=18?' special':'');door.type='button';
  door.setAttribute('aria-label',`Abrir día ${day}`);
  const symbol=day===1?'💌':day===2?'🖼️':day===3?'🥰':day===4?'🏛️':day===5?'☕':day===6?'❤️':day===7?'🥤':day===8?'🍀':day===9?'🧩':day===10?'🛸':day===11?'📚':day===12?'🐱':day===13?'🎄':day===14?'📸':day===15?'🌠':day===16?'🍕':day===17?'😘':day===18?'❄️':day===19?'💜':day===20?'🧖🏻‍♂️':day===21?'💄':day===22?'💅':day===23?'🎅':day===24?'🎁':'✧';
  const label=day===1?'Cartita':day===2?'Fotografía':day===3?'Detalles':day===4?'Recuerdo':day===5?'Canción':day===6?'Promesa':day===7?'Quiz':day===8?'SORPRESA':day===9?'Puzzle':day===10?'UNA VISITA':day===11?'FIN DE CICLO':day===12?'AYUDA GATUNA':day===13?'SALVAR LA NAVIDAD':day===14?'Fotografía':day===15?'SORPRESA':day===16?'Recuerdo':day===17?'CANCION':day===18?'Quiz navideño':day===19?'Quiz':day===24?'Feliz Navidad':day===20?'SORPRESA':day===21?'ADIVINA':day===22?'SORPRESA':day===23?'SALIDA':'Por definir';
  door.innerHTML=`<span class="number">${String(day).padStart(2,'0')}</span><span class="symbol" aria-hidden="true">${symbol}</span><span class="tiny">${label}</span>`;
  door.addEventListener('click',()=>{
   
-  lastFocused=door;if(day>17){showPatienceMessage();return;}openDay(day)
+  lastFocused=door;if(day>18){showPatienceMessage();return;}openDay(day)
  });calendar.appendChild(door);
 }
 function closeModal(){backdrop.classList.remove('show');if(lastFocused)lastFocused.focus()}
