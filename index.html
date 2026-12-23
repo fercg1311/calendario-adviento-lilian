@@ -1057,20 +1057,83 @@ function openDay(day){
    });
   };
   renderBtsQuestion();
- }else{showPatienceMessage();}
+ }else if(day===20 || day===21 || day===22 || day===23){
+  const vouchers={
+   20:{title:"Vale para que me hagas una sesión de mascarillas",emoji:"🧖🏻‍♀️",code:"MIMOS-020",detail:"¡Tú serás quien me ponga la mascarilla a mí! Quiero que me consientas un ratito y que te diviertas cuidándome. ❤️"},
+   21:{title:"Vale para que me maquilles",emoji:"💄",code:"GUAPA-021",detail:"¡Tú eliges el estilo y me maquillas como quieras! Prometo dejarme transformar por ti y confiar en tu talento. 💗"},
+   22:{title:"Vale para que me pintes las uñas",emoji:"💅🏻",code:"UÑITAS-022",detail:"¡Podrás pintarme las uñas del color que quieras! Esta vez el modelo seré yo y tú estarás a cargo de dejarme guapo. ❤️"},
+   23:{title:"Vale por una cita con mi polito navideño",emoji:"🎄",code:"NAVIDAD-023",detail:"¡Me pondré mi polito de Navidad y saldremos juntos cuando tú quieras! No hace falta que sea Navidad ni una fecha especial: la gracia será verme con mi polito en cualquier día del año. 😂❤️"}
+  };
+  const voucher=vouchers[day];
+  const voucherThemes={
+   20:{name:"SPA DE MIMOS",sub:"Un ratito para consentirnos",bg:"linear-gradient(145deg,#f8e9e7,#f3d8d2 55%,#fff5ed)",ink:"#80545a",accent:"#c58c91",stamp:"✿"},
+   21:{name:"BEAUTY STUDIO",sub:"Hoy soy tu lienzo",bg:"linear-gradient(145deg,#f8e6f0,#ead8ef 55%,#fff4f8)",ink:"#704b70",accent:"#b783ad",stamp:"✧"},
+   22:{name:"SALÓN DE UÑAS",sub:"Manicura hecha por mi artista favorita",bg:"linear-gradient(145deg,#f8e9dc,#f1d7c7 55%,#fff8ee)",ink:"#805744",accent:"#c58f70",stamp:"♡"},
+   23:{name:"CASI NAVIDAD",sub:"Outfit navideño",bg:"linear-gradient(145deg,#e7eee3,#d4e4d1 55%,#fff5e9)",ink:"#45644e",accent:"#9b443f",stamp:"🎄"}
+  };
+  const theme=voucherThemes[day];
+  show(`<div style="position:relative;overflow:hidden;border-radius:22px;padding:25px 20px;background:${theme.bg};color:${theme.ink};border:1px solid ${theme.accent};box-shadow:0 12px 28px #5b303022;text-align:center">
+   <div style="font-size:12px;letter-spacing:3px;font-weight:800;opacity:.8">${theme.name}</div>
+   <div style="font-size:48px;margin:12px 0 5px">${voucher.emoji}</div>
+   <h2 style="font:italic 27px Georgia,serif;color:${theme.ink};margin:7px 0">${theme.sub}</h2>
+   <p style="color:${theme.ink}">Un regalito que te has ganado, mi amor. 🤭❤️</p>
+   <div style="font-size:24px;letter-spacing:9px;margin:16px 0;color:${theme.accent}">${theme.stamp} ✦ ${theme.stamp}</div>
+   <div style="border:1px dashed ${theme.accent};border-radius:14px;padding:12px;background:#ffffff80;font:italic 14px Georgia,serif">Este vale es tuyo. Canjéalo cuando quieras. ♡</div>
+   <button class="primary-btn" id="revealVoucher" style="background:${theme.ink};border-color:${theme.ink}">DESCUBRIR MI REGALO ✨</button>
+  </div>`);
+  document.getElementById('revealVoucher').addEventListener('click',()=>{
+   show(`<div style="position:relative;overflow:hidden;border-radius:22px;padding:24px 18px;background:${theme.bg};color:${theme.ink};border:2px solid ${theme.accent};box-shadow:0 12px 28px #5b303022;text-align:center">
+    <div style="font-size:11px;letter-spacing:3px;font-weight:800">${theme.name} · VALE ${String(day).padStart(2,'0')}</div>
+    <div style="font-size:46px;margin:10px 0">${voucher.emoji}</div>
+    <h2 style="font:italic 25px Georgia,serif;color:${theme.ink};line-height:1.3">${voucher.title}</h2>
+    ${day===23?`<img src="assets/fotos/polito%20navidad%20dia23.jpg" alt="El polito navideño para nuestra cita" style="display:block;width:100%;max-width:300px;max-height:320px;object-fit:contain;margin:12px auto 16px;border:2px solid ${theme.accent};border-radius:14px;background:#fffaf4" onerror="this.style.display='none'">`:''}
+    <div style="margin:18px auto;padding:19px 16px;max-width:420px;border:1px dashed ${theme.accent};border-radius:16px;background:#ffffffb8">
+     <div style="font:italic 14px Georgia,serif;color:${theme.ink};margin-bottom:10px">✦ ESTE VALE ES PARA TI ✦</div>
+     <p style="margin:0;color:${theme.ink};line-height:1.65">${voucher.detail}</p>
+     <div style="margin-top:18px;font-size:11px;letter-spacing:2px;color:${theme.ink}">TU CÓDIGO DE CANJE</div>
+     <div style="font:bold 23px Georgia,serif;letter-spacing:2px;color:${theme.ink};margin-top:7px">${voucher.code}</div>
+     <div style="font-size:20px;margin-top:10px;color:${theme.accent}">${theme.stamp} ♡ ${theme.stamp}</div>
+    </div>
+    <p style="color:${theme.ink}">Cuando quieras canjearlo, solo tienes que presentarme este código. ❤️</p>
+    <p style="font-size:13px;color:${theme.ink};opacity:.85">No tiene fecha límite, así que puedes guardarlo y usarlo cuando quieras. Y si algún día se me olvida el código… ¡me lo recuerdas tú! JAJAJA 🤭</p>
+    <div style="font-size:22px;letter-spacing:8px;color:${theme.accent}">✧ ♥ ✧</div>
+   </div>`);
+  });
+ }else if(day===24){
+  show(`<div class="day24-intro"><div class="day-theme-kicker">🎄 ✨ 🕯️</div><div class="day-label">Día 24 · Nochebuena ♡</div>
+   <div style="font-size:52px;margin:8px 0">🎄✨</div>
+   <h2 style="font-family:Georgia,serif;color:#805746">Un último mensaje para ti, amor</h2>
+   <div style="max-width:470px;margin:16px auto;padding:21px 19px;border-radius:18px;background:linear-gradient(145deg,#fff8ef,#f4e6d9);border:1px solid #dfc5a6;color:#684b4d;text-align:left;line-height:1.85;box-shadow:0 8px 24px #5b30301a">
+    <p style="margin:0 0 12px">A casi un día de ser Navidad, amor, no sabes lo contento que estoy de poder al fin pasar estas fechas con aquello con lo que tanto soñaba: <strong style="color:#b05b68">TÚ</strong>. ❤️</p>
+    <p style="margin:0 0 12px">Y ahora que estamos juntos, solo me queda dar gracias por todo el tiempo que hemos vivido y pedir que sigamos acumulando muchos más recuerdos entre nosotros.</p>
+    <p style="margin:0">Te amo demasiado, mi princesa hermosa. ❤️</p>
+   </div>
+   <p style="margin:16px auto;max-width:430px">Tengo un último deseo navideño para ti y tu familia… 🎁</p>
+   <button class="primary-btn" id="day24Greeting">DESCUBRIR MI DESEO NAVIDEÑO ♡</button></div>`);
+  document.getElementById('day24Greeting').addEventListener('click',()=>{
+   show(`<div style="position:relative;overflow:hidden;border-radius:22px;padding:25px 19px;background:linear-gradient(160deg,#7b2638,#a53e4d 55%,#d18b69);color:#fff8ed;text-align:center;box-shadow:0 12px 30px #5b303033">
+    <div style="font-size:48px;margin:5px 0">🎄🎁✨</div>
+    <div style="font:12px Arial,sans-serif;letter-spacing:3px;color:#ffe2bd">CON TODO MI AMOR</div>
+    <h2 style="font:italic 30px Georgia,serif;color:#fff8ed;line-height:1.25;margin:14px 0">¡Feliz Navidad, mi amor! ❤️</h2>
+    <p style="font:italic 18px/1.7 Georgia,serif;color:#fff3e6">Para ti y para toda tu familia, deseo una Navidad llena de amor, alegría y momentos hermosos. Que disfruten muchísimo estas fechas. Te amo un montón, mi princesa. ❤️</p>
+    <div style="font-size:35px;margin-top:18px">⭐ ❄️ ⭐</div>
+    <div style="font:italic 15px Georgia,serif;color:#ffe2bd;margin-top:12px">Con amor, Fernando ♡</div>
+   </div>`);
+  });
+ }else{show(generic(day))}
 }
 function showPatienceMessage(){
  show(`<div style="padding:12px 4px 8px"><div style="font-size:34px;margin-bottom:12px">❤️</div><h2 style="font-family:Georgia,serif;color:#80545a;font-size:23px">Paciencia, amor, aún no es el día.</h2><div class="ornament">✧ ♥ ✧</div></div>`);
 }
 for(let day=1;day<=24;day++){
- const door=document.createElement('button');door.className='door'+(day<=19?' special':'');door.type='button';
+ const door=document.createElement('button');door.className='door special';door.type='button';
  door.setAttribute('aria-label',`Abrir día ${day}`);
  const symbol=day===1?'💌':day===2?'🖼️':day===3?'🥰':day===4?'🏛️':day===5?'☕':day===6?'❤️':day===7?'🥤':day===8?'🍀':day===9?'🧩':day===10?'🛸':day===11?'📚':day===12?'🐱':day===13?'🎄':day===14?'📸':day===15?'🌠':day===16?'🍕':day===17?'😘':day===18?'❄️':day===19?'💜':day===20?'🧖🏻‍♂️':day===21?'💄':day===22?'💅':day===23?'🎅':day===24?'🎁':'✧';
  const label=day===1?'Cartita':day===2?'Fotografía':day===3?'Detalles':day===4?'Recuerdo':day===5?'Canción':day===6?'Promesa':day===7?'Quiz':day===8?'SORPRESA':day===9?'Puzzle':day===10?'UNA VISITA':day===11?'FIN DE CICLO':day===12?'AYUDA GATUNA':day===13?'SALVAR LA NAVIDAD':day===14?'Fotografía':day===15?'SORPRESA':day===16?'Recuerdo':day===17?'CANCION':day===18?'Quiz navideño':day===19?'Quiz':day===24?'Feliz Navidad':day===20?'SORPRESA':day===21?'ADIVINA':day===22?'SORPRESA':day===23?'SALIDA':'Por definir';
  door.innerHTML=`<span class="number">${String(day).padStart(2,'0')}</span><span class="symbol" aria-hidden="true">${symbol}</span><span class="tiny">${label}</span>`;
  door.addEventListener('click',()=>{
   
-  lastFocused=door;if(day>19){showPatienceMessage();return;}openDay(day)
+  lastFocused=door;openDay(day)
  });calendar.appendChild(door);
 }
 function closeModal(){backdrop.classList.remove('show');if(lastFocused)lastFocused.focus()}
